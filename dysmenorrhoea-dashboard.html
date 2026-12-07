@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Dysmenorrhoea: pain and functional impact in 106 cases</title>
+<style>
+:root {
+    --page: #F7F5FA;
+    --card: #FFFFFF;
+    --ink: #1F1B29;
+    --ink-2: #4A4458;
+    --ink-3: #7C7689;
+    --ink-4: #ABA5B8;
+    --hairline: #E9E4F0;
+    --side: #241A33;
+    --side-2: #2E2142;
+    --side-ink: #C9C1D8;
+    --primary: #4B2E6B;
+    --accent: #1F7A73;
+    --bar: #DCD0E8;
+    --track: #F2EEF6;
+    --shadow: 0 1px 2px rgba(31, 27, 41, .05), 0 12px 28px rgba(31, 27, 41, .06);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+#app { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
+
+/* ---------- sidebar ---------- */
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    background: var(--side);
+    color: var(--side-ink);
+    display: flex;
+    flex-direction: column;
+    padding: 22px 14px 16px;
+    z-index: 40;
+}
+
+.brand { display: flex; gap: 10px; align-items: center; padding: 0 8px 18px; }
+.brand-mark {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: rgba(255, 255, 255, .1);
+    color: #E7DFF5;
+    display: grid; place-items: center;
+    flex: 0 0 auto;
+}
+.brand-txt { display: flex; flex-direction: column; line-height: 1.25; }
+.brand-txt b { color: #F4F0FA; font-size: 14.5px; font-weight: 600; letter-spacing: .01em; }
+.brand-txt small { color: #9C93AE; font-size: 11px; }
+
+.nav { display: flex; flex-direction: column; gap: 2px; margin: 6px 0 0; }
+.nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 10px;
+    border-radius: 10px;
+    color: var(--side-ink);
+    text-decoration: none;
+    font-size: 13.8px;
+    min-height: 40px;
+}
+.nav-item .ico { width: 18px; height: 18px; opacity: .85; flex: 0 0 auto; }
+.nav-item:hover { background: rgba(255, 255, 255, .06); color: #F4F0FA; }
+.nav-item[aria-current="page"] { background: #3B2A55; color: #FFFFFF; }
+.nav-item[aria-current="page"] .ico { opacity: 1; color: #C7B4E4; }
+
+.side-foot { margin-top: auto; padding: 12px 10px 0; border-top: 1px solid rgba(255, 255, 255, .08); }
+.side-foot p { margin: 0; font-size: 11px; line-height: 1.5; color: #8B8299; }
+
+.scrim { display: none; }
+
+/* ---------- main ---------- */
+
+.main { padding: 0 28px 64px; min-width: 0; max-width: 1280px; }
+
+.topbar { display: none; }
+
+.strip {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--page);
+    padding: 16px 0 10px;
+    margin: 0 0 2px;
+}
+
+.kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+
+.kpi {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 12px 13px;
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+    min-width: 0;
+}
+.kpi.t1 { background: #F2EDF8; }
+.kpi.t2 { background: #EAF4F2; }
+.kpi.t3 { background: #F4F0F9; }
+.kpi.t4 { background: #EDF3F4; }
+.kpi.t5 { background: #F3EFF7; }
+
+.kpi-ico {
+    width: 32px; height: 32px; border-radius: 9px;
+    background: rgba(255, 255, 255, .8);
+    color: var(--primary);
+    display: grid; place-items: center;
+    flex: 0 0 auto;
+}
+.kpi-ico .ico { width: 17px; height: 17px; }
+.kpi-body { display: flex; flex-direction: column; min-width: 0; }
+.kpi-lbl { font-size: 11px; color: var(--ink-3); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi-val { font-size: 22px; font-weight: 650; line-height: 1.15; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.kpi-note { font-size: 10.5px; color: var(--ink-3); line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- filter bar ---------- */
+
+.fb {
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin: 4px 0 18px;
+    box-shadow: var(--shadow);
+}
+.fb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.fb-sum { font-size: 13.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.fb-sum b { color: var(--ink); font-size: 15px; }
+.fb-none { font-size: 12.5px; color: var(--ink-3); }
+.fb-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.fb-actions { margin-left: auto; display: flex; gap: 8px; }
+
+.fchip {
+    font: inherit; font-size: 12px;
+    background: #F2EDF8; color: #3E2A5C;
+    border: 1px solid #E0D4EE; border-radius: 999px;
+    padding: 5px 10px; cursor: pointer; min-height: 28px;
+}
+.fchip:hover { background: #E9E0F4; }
+
+.btn {
+    font: inherit; font-size: 13px;
+    color: var(--ink); background: #FFFFFF;
+    border: 1px solid var(--hairline); border-radius: 10px;
+    padding: 8px 13px; cursor: pointer; min-height: 34px;
+}
+.btn:hover { border-color: var(--ink-4); }
+.btn.ghost { color: var(--ink-2); border-color: transparent; background: transparent; }
+.btn.ghost:hover { background: #F4F1F8; }
+
+.fb-groups { margin: 12px 0 2px; border-top: 1px solid var(--hairline); padding-top: 6px; }
+.fgroup { display: flex; flex-direction: column; gap: 6px; padding: 9px 0; border-bottom: 1px solid var(--hairline); }
+.fgroup:last-child { border-bottom: 0; }
+.fgroup-lbl { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+
+.chip {
+    font: inherit; font-size: 12.8px; line-height: 1.2;
+    color: var(--ink-2); background: #FFFFFF;
+    border: 1px solid var(--hairline); border-radius: 999px;
+    padding: 7px 13px; cursor: pointer; min-height: 32px; white-space: nowrap;
+}
+.chip:hover { border-color: var(--ink-4); }
+.chip.on { background: #3B2A55; border-color: #3B2A55; color: #FFFFFF; font-weight: 600; }
+.btn:focus-visible, .chip:focus-visible, .fchip:focus-visible, .nav-item:focus-visible { outline: 2px solid #6C4E96; outline-offset: 2px; }
+
+/* ---------- view ---------- */
+
+.view-head { margin: 6px 0 16px; }
+.view-head h1 { font-family: var(--serif); font-weight: 600; font-size: 27px; line-height: 1.2; margin: 0 0 6px; }
+.view-sub { margin: 0; font-size: 14px; color: var(--ink-2); max-width: 74ch; }
+
+.sect { font-family: var(--serif); font-weight: 600; font-size: 18px; margin: 26px 0 2px; }
+
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 14px 0 0; align-items: start; }
+.span2 { grid-column: span 2; }
+.spanall { grid-column: 1 / -1; }
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+}
+.card.wide { margin-top: 14px; }
+.card-head { margin: 0 0 14px; }
+.card-title { font-size: 14.5px; font-weight: 600; margin: 0; line-height: 1.35; }
+.card-sub { margin: 3px 0 0; font-size: 12px; color: var(--ink-3); }
+.note { margin: 12px 0 0; font-size: 11.8px; line-height: 1.5; color: var(--ink-3); }
+.wide-note { margin: 14px 0 0; font-size: 12px; color: var(--ink-3); max-width: 90ch; }
+
+/* bars */
+
+.bars { margin: 2px 0 0; }
+.bar-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 12.5px; }
+.bar-row.out { grid-template-columns: 116px minmax(0, 1fr) auto auto; }
+.bar-lbl { font-size: 12px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-row:last-child { margin-bottom: 0; }
+.bar-track { position: relative; height: 26px; background: var(--track); border-radius: 6px; overflow: hidden; min-width: 0; }
+.bar-fill { position: absolute; top: 0; bottom: 0; left: 0; background: var(--bar); border-radius: 6px; }
+.bar-label { position: relative; display: block; padding: 0 9px; line-height: 26px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); font-variant-numeric: tabular-nums; }
+.bar-val { font-weight: 650; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.bar-note { color: var(--ink-3); font-size: 11px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; min-width: 2.6em; }
+
+/* donut */
+
+.donut-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.donut { width: 124px; height: 124px; flex: 0 0 auto; }
+.d-num { font-size: 21px; font-weight: 650; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.d-cap { font-size: 8.5px; fill: var(--ink-3); letter-spacing: .04em; text-transform: uppercase; }
+.legend { list-style: none; margin: 0; padding: 0; width: 100%; }
+.legend li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto auto; gap: 8px; align-items: center; padding: 4px 0; font-size: 12.2px; }
+.sw { width: 10px; height: 10px; border-radius: 3px; display: block; }
+.lg-lbl { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lg-val { font-weight: 650; font-variant-numeric: tabular-nums; }
+.lg-pct { color: var(--ink-3); font-size: 11px; font-variant-numeric: tabular-nums; min-width: 32px; text-align: right; }
+
+/* heat map and dumbbell */
+
+.heat { display: block; width: 100%; max-width: 560px; height: auto; }
+.h-top { font-size: 8.4px; fill: var(--ink-3); }
+.h-side { font-size: 9.4px; fill: var(--ink-2); font-weight: 600; }
+.h-val { font-size: 9.6px; fill: var(--ink); font-weight: 600; }
+.h-val.on { fill: #FFFFFF; }
+
+.dumbbell { display: block; width: 100%; max-width: 100%; height: auto; }
+.grid-line { stroke: var(--hairline); }
+.d-lbl { font-size: 9.4px; fill: var(--ink-2); }
+
+.side-title { font-size: 13px; font-weight: 600; margin: 0 0 8px; color: var(--ink-2); }
+.pairs { list-style: none; margin: 0; padding: 0; }
+.pairs li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--hairline); font-size: 13px; }
+.pairs li:last-child { border-bottom: 0; }
+.pair-name { color: var(--ink-2); }
+.pair-value { font-weight: 650; font-variant-numeric: tabular-nums; }
+.pair-n { min-width: 46px; text-align: right; font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+.duo { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+.duo-chart { flex: 1 1 320px; min-width: 0; }
+.duo-key { list-style: none; margin: 6px 0 0; padding: 0; flex: 0 0 auto; min-width: 148px; }
+.duo-key li { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--ink-3); padding: 4px 0; }
+.k-hollow { width: 10px; height: 10px; border-radius: 50%; border: 1.6px solid #4B2E6B; background: #fff; display: block; flex: 0 0 auto; }
+.k-filled { width: 10px; height: 10px; border-radius: 50%; background: #4B2E6B; display: block; flex: 0 0 auto; }
+.k-line { width: 14px; height: 2px; background: #4B2E6B; display: block; flex: 0 0 auto; }
+.k-dash { width: 14px; height: 2px; background: repeating-linear-gradient(90deg, #A9A2B8 0 3px, transparent 3px 5px); display: block; flex: 0 0 auto; }
+.k-teal { width: 14px; height: 2px; background: #1F7A73; display: block; flex: 0 0 auto; }
+
+/* findings */
+
+.guard { margin: 0 0 10px; font-size: 12px; color: #8A5A1E; background: #FDF6EA; border: 1px solid #F3E2C4; border-radius: 10px; padding: 8px 10px; }
+.findings { list-style: none; margin: 0; padding: 0; counter-reset: f; }
+.findings li {
+    position: relative;
+    padding: 9px 0 9px 26px;
+    border-bottom: 1px solid var(--hairline);
+    font-size: 13.2px;
+    line-height: 1.5;
+    color: var(--ink-2);
+}
+.findings li:last-child { border-bottom: 0; padding-bottom: 0; }
+.findings li::before {
+    counter-increment: f;
+    content: counter(f);
+    position: absolute; left: 0; top: 10px;
+    width: 17px; height: 17px; border-radius: 50%;
+    background: #F2EDF8; color: #4B2E6B;
+    font-size: 10.5px; font-weight: 700;
+    display: grid; place-items: center;
+}
+.findings b { color: var(--ink); font-weight: 650; }
+
+/* callouts and stats */
+
+.callout { background: #FBF2E7; border: 1px solid #F0DFC4; border-left: 3px solid #C08A4A; border-radius: 12px; padding: 12px 14px; margin: 0 0 14px; font-size: 13px; color: #5A4227; }
+.callout strong { color: #3F2D18; }
+
+.stat dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px 14px; margin: 14px 0 0; font-size: 13px; }
+.stat dt { margin: 0; color: var(--ink-2); }
+.stat dd { margin: 0; text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; }
+.stat dd span { display: block; font-weight: 400; font-size: 11.5px; color: var(--ink-3); }
+
+/* tables */
+
+.tbl-tools { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin: 4px 0 16px; }
+.search { flex: 1 1 260px; max-width: 420px; }
+.search label { display: block; font-size: 12px; color: var(--ink-2); margin: 0 0 5px; }
+.search input { font: inherit; font-size: 14px; width: 100%; padding: 9px 12px; color: var(--ink); background: #FFFFFF; border: 1px solid var(--hairline); border-radius: 10px; min-height: 38px; }
+.search input:focus-visible { outline: 2px solid #6C4E96; outline-offset: 1px; }
+.tbl-btns { display: flex; gap: 8px; }
+.tbl-count { font-size: 12.5px; color: var(--ink-3); margin: 0 0 10px; font-variant-numeric: tabular-nums; }
+
+.tbl-details { background: var(--card); border: 1px solid var(--hairline); border-radius: 14px; margin: 0 0 10px; box-shadow: var(--shadow); }
+.tbl-details > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 12px; padding: 13px 16px; min-height: 44px; }
+.tbl-details > summary::-webkit-details-marker { display: none; }
+.tbl-details > summary::after { content: "+"; margin-left: auto; color: var(--ink-3); font-size: 17px; line-height: 1; }
+.tbl-details[open] > summary::after { content: "\2013"; }
+.tbl-title { flex: 1 1 auto; font-size: 13.2px; font-weight: 600; }
+.tbl-meta { flex: 0 0 auto; font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.tbl-body { padding: 0 16px 14px; }
+
+.tbl { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.tbl th { text-align: left; vertical-align: bottom; padding: 8px 14px 7px 0; font-size: 11.5px; font-weight: 600; color: var(--ink-3); border-bottom: 1px solid var(--hairline); }
+.tbl td { padding: 8px 14px 8px 0; vertical-align: top; border-bottom: 1px solid var(--hairline); overflow-wrap: anywhere; }
+.tbl th:last-child, .tbl td:last-child { padding-right: 0; }
+.tbl tbody tr:last-child td { border-bottom: 0; }
+.tbl tr.prim td:first-child { box-shadow: inset 2px 0 0 var(--accent); padding-left: 8px; }
+
+/* ---------- background art ---------- */
+
+.bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block; }
+.main { position: relative; z-index: 1; }
+
+/* ---------- mobile ---------- */
+
+@media (max-width: 1180px) {
+    .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .span2 { grid-column: span 2; }
+.spanall { grid-column: 1 / -1; }
+}
+
+@media (max-width: 900px) {
+    #app { grid-template-columns: minmax(0, 1fr); }
+
+    .sidebar {
+        position: fixed;
+        top: 0; left: 0; bottom: 0;
+        width: 272px;
+        height: 100%;
+        transform: translateX(-102%);
+        transition: transform .22s ease;
+        box-shadow: 0 0 40px rgba(20, 14, 28, .35);
+    }
+    body.drawer .sidebar { transform: none; }
+
+    .scrim {
+        display: block;
+        position: fixed; inset: 0;
+        background: rgba(20, 14, 28, .45);
+        opacity: 0; pointer-events: none;
+        transition: opacity .2s ease;
+        z-index: 30;
+    }
+    body.drawer .scrim { opacity: 1; pointer-events: auto; }
+
+    .main { padding: 0 14px 56px; }
+
+    .topbar {
+        display: flex; align-items: center; gap: 10px;
+        position: sticky; top: 0; z-index: 22;
+        background: var(--page);
+        margin: 0 -14px; padding: 10px 14px;
+        border-bottom: 1px solid transparent;
+    }
+    .menu-btn {
+        width: 38px; height: 38px; border-radius: 10px;
+        border: 1px solid var(--hairline); background: #FFFFFF;
+        display: grid; place-items: center; color: var(--ink); cursor: pointer;
+    }
+    .menu-btn svg { width: 18px; height: 18px; }
+    .topbar-title { font-size: 14px; font-weight: 600; color: var(--ink-2); }
+
+    .strip { top: 58px; padding: 8px 0; }
+    .kpis {
+        display: flex; gap: 8px;
+        overflow-x: auto; scroll-snap-type: x mandatory;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+    }
+    .kpis::-webkit-scrollbar { display: none; }
+    .kpi { flex: 0 0 auto; width: 156px; scroll-snap-align: start; padding: 10px 11px; }
+    .kpi-val { font-size: 19px; }
+
+    .fb { border-radius: 12px; padding: 9px 11px; }
+    .fb-actions { margin-left: 0; width: 100%; }
+    .fb-actions .btn { flex: 1 1 auto; }
+
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .span2 { grid-column: auto; }
+    .spanall { grid-column: auto; }
+    .view-head h1 { font-size: 22px; }
+    .card { padding: 15px; border-radius: 14px; }
+}
+
+@media (max-width: 700px) {
+    .wide-tbl thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .wide-tbl, .wide-tbl tbody, .wide-tbl tr, .wide-tbl td { display: block; width: 100%; }
+    .wide-tbl tr { padding: 12px 0; border-bottom: 1px solid var(--hairline); }
+    .wide-tbl tr:last-child { border-bottom: 0; }
+    .wide-tbl td { display: grid; grid-template-columns: 40% minmax(0, 1fr); gap: 10px; padding: 2px 0; border: 0; }
+    .wide-tbl td::before { content: attr(data-label); color: var(--ink-3); font-size: 12px; }
+    .wide-tbl tr.prim td:first-child { box-shadow: none; padding-left: 0; }
+    .stat dl { grid-template-columns: 1fr; gap: 2px; }
+    .stat dt { font-size: 12.5px; color: var(--ink-3); }
+    .stat dd { text-align: left; margin: 0 0 9px; }
+    .stat dd:last-child { margin-bottom: 0; }
+    .donut { width: 108px; height: 108px; }
+}
+
+</style>
+</head>
+<body>
+<svg class="bg" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<g fill="none" stroke="#4B2E6B" stroke-linecap="round">
+<path d="M-80 150 C 200 40 420 270 700 200 C 980 130 1190 30 1520 140" stroke-width="1.6" opacity="0.05"/>
+<path d="M-80 330 C 190 220 390 430 670 375 C 950 320 1170 210 1520 320" stroke-width="1.2" opacity="0.04"/>
+<path d="M-80 650 C 240 550 430 740 710 680 C 990 620 1210 530 1520 630" stroke-width="1.4" opacity="0.03"/>
+</g>
+<g fill="none" stroke="#1F7A73" stroke-linecap="round">
+<circle cx="1240" cy="150" r="230" stroke-width="1.3" opacity="0.05"/>
+<circle cx="1240" cy="150" r="164" stroke-width="1.1" opacity="0.03"/>
+<path d="M-40 -10 C 140 330 660 350 830 -70" stroke-width="1.2" opacity="0.035"/>
+</g>
+</svg>
+<div id="app"></div>
+<script>
+window.__DATA__ = {"rows":[{"age_grp":2,"bmi_cat":3,"meds":2,"pain_dur":4,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":1,"pt_before":0,"gyn_dx":1,"vas":7,"func_total":8,"sx_count":5,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":0,"func_daily":2,"func_work":2,"func_phys":2,"func_sleep":2,"bmi":25.2,"site_count":3,"pain_verbal":2,"pain_time":4},{"age_grp":2,"bmi_cat":2,"meds":1,"pain_dur":3,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":5,"func_total":6,"sx_count":3,"site_abd":1,"site_back":0,"site_pelvic":1,"site_thigh":0,"func_daily":2,"func_work":1,"func_phys":2,"func_sleep":1,"bmi":20.2,"site_count":2,"pain_verbal":2,"pain_time":2},{"age_grp":2,"bmi_cat":3,"meds":3,"pain_dur":2,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":1,"pt_before":0,"gyn_dx":0,"vas":7,"func_total":7,"sx_count":3,"site_abd":1,"site_back":0,"site_pelvic":1,"site_thigh":0,"func_daily":2,"func_work":1,"func_phys":2,"func_sleep":2,"bmi":27.1,"site_count":2,"pain_verbal":3,"pain_time":3},{"age_grp":1,"bmi_cat":2,"meds":1,"pain_dur":4,"pain_nature":2,"cycle_regular":2,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":7,"func_total":11,"sx_count":3,"site_abd":1,"site_back":0,"site_pelvic":1,"site_thigh":0,"func_daily":2,"func_work":2,"func_phys":3,"func_sleep":4,"bmi":20,"site_count":2,"pain_verbal":3,"pain_time":3},{"age_grp":2,"bmi_cat":2,"meds":1,"pain_dur":3,"pain_nature":1,"cycle_regular":2,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":6,"func_total":8,"sx_count":2,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":1,"func_daily":2,"func_work":2,"func_phys":2,"func_sleep":2,"bmi":24.5,"site_count":4,"pain_verbal":2,"pain_time":2},{"age_grp":2,"bmi_cat":3,"meds":2,"pain_dur":3,"pain_nature":5,"cycle_regular":3,"cycle_len":3,"exercise":0,"pt_before":0,"gyn_dx":1,"vas":7,"func_total":9,"sx_count":5,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":1,"func_daily":2,"func_work":2,"func_phys":2,"func_sleep":3,"bmi":27.3,"site_count":4,"pain_verbal":3,"pain_time":3},{"age_grp":2,"bmi_cat":2,"meds":3,"pain_dur":1,"pain_nature":2,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":5,"func_total":1,"sx_count":2,"site_abd":1,"site_back":0,"site_pelvic":0,"site_thigh":0,"func_daily":1,"func_work":0,"func_phys":0,"func_sleep":0,"bmi":24.8,"site_count":1,"pain_verbal":2,"pain_time":2},{"age_grp":2,"bmi_cat":null,"meds":3,"pain_dur":4,"pain_nature":5,"cycle_regular":2,"cycle_len":2,"exercise":1,"pt_before":0,"gyn_dx":0,"vas":7,"func_total":12,"sx_count":5,"site_abd":1,"site_back":1,"site_pelvic":0,"site_thigh":1,"func_daily":2,"func_work":3,"func_phys":3,"func_sleep":4,"bmi":null,"site_count":3,"pain_verbal":2,"pain_time":3},{"age_grp":2,"bmi_cat":2,"meds":3,"pain_dur":2,"pain_nature":1,"cycle_regular":1,"cycle_len":2,"exercise":1,"pt_before":1,"gyn_dx":0,"vas":6,"func_total":5,"sx_count":2,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":1,"func_daily":2,"func_work":2,"func_phys":0,"func_sleep":1,"bmi":20.3,"site_count":4,"pain_verbal":3,"pain_time":2},{"age_grp":2,"bmi_cat":2,"meds":3,"pain_dur":3,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":9,"vas":10,"func_total":14,"sx_count":2,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":1,"func_daily":4,"func_work":4,"func_phys":4,"func_sleep":2,"bmi":21.5,"site_count":4,"pain_verbal":4,"pain_time":3},{"age_grp":2,"bmi_cat":2,"meds":2,"pain_dur":2,"pain_nature":5,"cycle_regular":3,"cycle_len":9,"exercise":1,"pt_before":0,"gyn_dx":0,"vas":7,"func_total":12,"sx_count":4,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":0,"func_daily":3,"func_work":3,"func_phys":4,"func_sleep":2,"bmi":24.5,"site_count":3,"pain_verbal":2,"pain_time":3},{"age_grp":2,"bmi_cat":3,"meds":1,"pain_dur":2,"pain_nature":3,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":4,"func_total":9,"sx_count":2,"site_abd":1,"site_back":0,"site_pelvic":0,"site_thigh":0,"func_daily":2,"func_work":2,"func_phys":2,"func_sleep":3,"bmi":25.2,"site_count":1,"pain_verbal":2,"pain_time":2},{"age_grp":2,"bmi_cat":2,"meds":1,"pain_dur":4,"pain_nature":2,"cycle_regular":1,"cycle_len":2,"exercise":1,"pt_before":0,"gyn_dx":0,"vas":7,"func_total":8,"sx_count":3,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":1,"func_daily":2,"func_work":2,"func_phys":2,"func_sleep":2,"bmi":24.5,"site_count":4,"pain_verbal":2,"pain_time":3},{"age_grp":2,"bmi_cat":2,"meds":3,"pain_dur":2,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":8,"func_total":13,"sx_count":2,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":0,"func_daily":4,"func_work":3,"func_phys":3,"func_sleep":3,"bmi":24.2,"site_count":3,"pain_verbal":3,"pain_time":2},{"age_grp":2,"bmi_cat":2,"meds":1,"pain_dur":2,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":7,"func_total":6,"sx_count":1,"site_abd":0,"site_back":1,"site_pelvic":0,"site_thigh":0,"func_daily":1,"func_work":1,"func_phys":2,"func_sleep":2,"bmi":19.9,"site_count":1,"pain_verbal":2,"pain_time":3},{"age_grp":2,"bmi_cat":3,"meds":0,"pain_dur":1,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":8,"func_total":13,"sx_count":4,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":0,"func_daily":3,"func_work":3,"func_phys":3,"func_sleep":4,"bmi":25.2,"site_count":3,"pain_verbal":3,"pain_time":1},{"age_grp":3,"bmi_cat":2,"meds":3,"pain_dur":1,"pain_nature":1,"cycle_regular":2,"cycle_len":2,"exercise":1,"pt_before":0,"gyn_dx":0,"vas":7,"func_total":6,"sx_count":4,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":0,"func_daily":2,"func_work":2,"func_phys":1,"func_sleep":1,"bmi":22.1,"site_count":3,"pain_verbal":3,"pain_time":3},{"age_grp":1,"bmi_cat":2,"meds":3,"pain_dur":4,"pain_nature":5,"cycle_regular":2,"cycle_len":9,"exercise":1,"pt_before":0,"gyn_dx":0,"vas":8,"func_total":10,"sx_count":5,"site_abd":1,"site_back":0,"site_pelvic":0,"site_thigh":0,"func_daily":4,"func_work":2,"func_phys":1,"func_sleep":3,"bmi":22.4,"site_count":1,"pain_verbal":3,"pain_time":4},{"age_grp":1,"bmi_cat":2,"meds":1,"pain_dur":1,"pain_nature":5,"cycle_regular":3,"cycle_len":2,"exercise":0,"pt_before":1,"gyn_dx":0,"vas":3,"func_total":8,"sx_count":0,"site_abd":1,"site_back":0,"site_pelvic":0,"site_thigh":0,"func_daily":3,"func_work":1,"func_phys":3,"func_sleep":1,"bmi":23.4,"site_count":1,"pain_verbal":3,"pain_time":2},{"age_grp":2,"bmi_cat":2,"meds":3,"pain_dur":2,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":6,"func_total":12,"sx_count":1,"site_abd":1,"site_back":1,"site_pelvic":0,"site_thigh":1,"func_daily":4,"func_work":4,"func_phys":2,"func_sleep":2,"bmi":21.1,"site_count":3,"pain_verbal":2,"pain_time":2},{"age_grp":2,"bmi_cat":2,"meds":3,"pain_dur":3,"pain_nature":5,"cycle_regular":1,"cycle_len":9,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":8,"func_total":16,"sx_count":4,"site_abd":1,"site_back":0,"site_pelvic":0,"site_thigh":0,"func_daily":4,"func_work":4,"func_phys":4,"func_sleep":4,"bmi":18.7,"site_count":1,"pain_verbal":3,"pain_time":3},{"age_grp":2,"bmi_cat":2,"meds":1,"pain_dur":1,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":7,"func_total":8,"sx_count":2,"site_abd":1,"site_back":0,"site_pelvic":0,"site_thigh":0,"func_daily":2,"func_work":2,"func_phys":2,"func_sleep":2,"bmi":24.7,"site_count":1,"pain_verbal":2,"pain_time":2},{"age_grp":2,"bmi_cat":3,"meds":2,"pain_dur":3,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":1,"gyn_dx":0,"vas":5,"func_total":7,"sx_count":3,"site_abd":1,"site_back":0,"site_pelvic":0,"site_thigh":0,"func_daily":2,"func_work":2,"func_phys":1,"func_sleep":2,"bmi":28.5,"site_count":1,"pain_verbal":2,"pain_time":2},{"age_grp":2,"bmi_cat":2,"meds":3,"pain_dur":1,"pain_nature":2,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":7,"func_total":6,"sx_count":4,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":0,"func_daily":2,"func_work":1,"func_phys":1,"func_sleep":2,"bmi":23.4,"site_count":3,"pain_verbal":2,"pain_time":4},{"age_grp":2,"bmi_cat":2,"meds":2,"pain_dur":2,"pain_nature":2,"cycle_regular":2,"cycle_len":9,"exercise":1,"pt_before":1,"gyn_dx":1,"vas":8,"func_total":9,"sx_count":2,"site_abd":0,"site_back":1,"site_pelvic":0,"site_thigh":0,"func_daily":2,"func_work":2,"func_phys":2,"func_sleep":3,"bmi":21.7,"site_count":1,"pain_verbal":4,"pain_time":3},{"age_grp":2,"bmi_cat":2,"meds":1,"pain_dur":3,"pain_nature":1,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":1,"gyn_dx":0,"vas":8,"func_total":7,"sx_count":3,"site_abd":1,"site_back":0,"site_pelvic":1,"site_thigh":0,"func_daily":2,"func_work":2,"func_phys":1,"func_sleep":2,"bmi":20.6,"site_count":2,"pain_verbal":2,"pain_time":3},{"age_grp":2,"bmi_cat":3,"meds":3,"pain_dur":1,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":4,"func_total":3,"sx_count":1,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":1,"func_daily":1,"func_work":0,"func_phys":0,"func_sleep":2,"bmi":29.6,"site_count":4,"pain_verbal":2,"pain_time":3},{"age_grp":2,"bmi_cat":2,"meds":3,"pain_dur":3,"pain_nature":5,"cycle_regular":1,"cycle_len":9,"exercise":0,"pt_before":1,"gyn_dx":0,"vas":7,"func_total":11,"sx_count":3,"site_abd":1,"site_back":0,"site_pelvic":0,"site_thigh":0,"func_daily":3,"func_work":4,"func_phys":2,"func_sleep":2,"bmi":22.4,"site_count":1,"pain_verbal":3,"pain_time":3},{"age_grp":2,"bmi_cat":2,"meds":3,"pain_dur":4,"pain_nature":2,"cycle_regular":2,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":9,"func_total":9,"sx_count":2,"site_abd":1,"site_back":0,"site_pelvic":1,"site_thigh":0,"func_daily":3,"func_work":2,"func_phys":1,"func_sleep":3,"bmi":23.4,"site_count":2,"pain_verbal":3,"pain_time":3},{"age_grp":2,"bmi_cat":3,"meds":3,"pain_dur":3,"pain_nature":2,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":10,"func_total":12,"sx_count":7,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":1,"func_daily":3,"func_work":3,"func_phys":4,"func_sleep":2,"bmi":28.2,"site_count":4,"pain_verbal":4,"pain_time":3},{"age_grp":2,"bmi_cat":2,"meds":1,"pain_dur":2,"pain_nature":2,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":1,"gyn_dx":0,"vas":8,"func_total":8,"sx_count":2,"site_abd":1,"site_back":0,"site_pelvic":1,"site_thigh":0,"func_daily":2,"func_work":1,"func_phys":2,"func_sleep":3,"bmi":19.4,"site_count":2,"pain_verbal":3,"pain_time":2},{"age_grp":2,"bmi_cat":4,"meds":1,"pain_dur":1,"pain_nature":1,"cycle_regular":2,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":7,"func_total":12,"sx_count":4,"site_abd":1,"site_back":0,"site_pelvic":1,"site_thigh":0,"func_daily":3,"func_work":3,"func_phys":3,"func_sleep":3,"bmi":34.9,"site_count":2,"pain_verbal":3,"pain_time":3},{"age_grp":2,"bmi_cat":3,"meds":2,"pain_dur":3,"pain_nature":1,"cycle_regular":1,"cycle_len":2,"exercise":1,"pt_before":1,"gyn_dx":0,"vas":4,"func_total":11,"sx_count":3,"site_abd":1,"site_back":0,"site_pelvic":0,"site_thigh":0,"func_daily":4,"func_work":2,"func_phys":1,"func_sleep":4,"bmi":29.7,"site_count":1,"pain_verbal":2,"pain_time":1},{"age_grp":2,"bmi_cat":2,"meds":2,"pain_dur":1,"pain_nature":1,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":1,"gyn_dx":0,"vas":4,"func_total":9,"sx_count":7,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":1,"func_daily":2,"func_work":2,"func_phys":2,"func_sleep":3,"bmi":22.9,"site_count":4,"pain_verbal":2,"pain_time":1},{"age_grp":2,"bmi_cat":1,"meds":3,"pain_dur":2,"pain_nature":1,"cycle_regular":1,"cycle_len":2,"exercise":1,"pt_before":0,"gyn_dx":0,"vas":5,"func_total":13,"sx_count":3,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":1,"func_daily":3,"func_work":3,"func_phys":3,"func_sleep":4,"bmi":18.3,"site_count":4,"pain_verbal":2,"pain_time":2},{"age_grp":1,"bmi_cat":2,"meds":3,"pain_dur":1,"pain_nature":2,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":6,"func_total":10,"sx_count":2,"site_abd":1,"site_back":0,"site_pelvic":0,"site_thigh":0,"func_daily":2,"func_work":2,"func_phys":2,"func_sleep":4,"bmi":23.8,"site_count":1,"pain_verbal":2,"pain_time":3},{"age_grp":3,"bmi_cat":3,"meds":1,"pain_dur":2,"pain_nature":1,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":6,"func_total":5,"sx_count":1,"site_abd":0,"site_back":1,"site_pelvic":0,"site_thigh":0,"func_daily":1,"func_work":1,"func_phys":1,"func_sleep":2,"bmi":28.7,"site_count":1,"pain_verbal":2,"pain_time":2},{"age_grp":2,"bmi_cat":3,"meds":1,"pain_dur":3,"pain_nature":5,"cycle_regular":2,"cycle_len":2,"exercise":1,"pt_before":1,"gyn_dx":0,"vas":8,"func_total":6,"sx_count":4,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":0,"func_daily":2,"func_work":1,"func_phys":1,"func_sleep":2,"bmi":25.6,"site_count":3,"pain_verbal":2,"pain_time":1},{"age_grp":2,"bmi_cat":2,"meds":3,"pain_dur":4,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":7,"func_total":11,"sx_count":4,"site_abd":0,"site_back":0,"site_pelvic":1,"site_thigh":0,"func_daily":3,"func_work":3,"func_phys":2,"func_sleep":3,"bmi":22.7,"site_count":1,"pain_verbal":3,"pain_time":3},{"age_grp":2,"bmi_cat":4,"meds":3,"pain_dur":2,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":9,"vas":9,"func_total":14,"sx_count":5,"site_abd":1,"site_back":0,"site_pelvic":1,"site_thigh":0,"func_daily":3,"func_work":3,"func_phys":4,"func_sleep":4,"bmi":30.9,"site_count":2,"pain_verbal":4,"pain_time":3},{"age_grp":2,"bmi_cat":2,"meds":1,"pain_dur":1,"pain_nature":1,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":1,"func_total":2,"sx_count":2,"site_abd":0,"site_back":1,"site_pelvic":0,"site_thigh":0,"func_daily":1,"func_work":0,"func_phys":0,"func_sleep":1,"bmi":22.1,"site_count":1,"pain_verbal":1,"pain_time":1},{"age_grp":2,"bmi_cat":2,"meds":1,"pain_dur":2,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":1,"vas":7,"func_total":11,"sx_count":3,"site_abd":1,"site_back":0,"site_pelvic":0,"site_thigh":0,"func_daily":3,"func_work":3,"func_phys":2,"func_sleep":3,"bmi":21.6,"site_count":1,"pain_verbal":3,"pain_time":1},{"age_grp":2,"bmi_cat":2,"meds":2,"pain_dur":3,"pain_nature":1,"cycle_regular":1,"cycle_len":2,"exercise":1,"pt_before":0,"gyn_dx":0,"vas":7,"func_total":9,"sx_count":4,"site_abd":1,"site_back":0,"site_pelvic":1,"site_thigh":1,"func_daily":2,"func_work":2,"func_phys":3,"func_sleep":2,"bmi":19.1,"site_count":3,"pain_verbal":3,"pain_time":2},{"age_grp":2,"bmi_cat":2,"meds":2,"pain_dur":1,"pain_nature":1,"cycle_regular":1,"cycle_len":2,"exercise":1,"pt_before":1,"gyn_dx":0,"vas":6,"func_total":4,"sx_count":1,"site_abd":1,"site_back":0,"site_pelvic":0,"site_thigh":0,"func_daily":2,"func_work":1,"func_phys":0,"func_sleep":1,"bmi":23.6,"site_count":1,"pain_verbal":3,"pain_time":2},{"age_grp":2,"bmi_cat":3,"meds":3,"pain_dur":1,"pain_nature":1,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":7,"func_total":8,"sx_count":2,"site_abd":1,"site_back":1,"site_pelvic":0,"site_thigh":0,"func_daily":2,"func_work":2,"func_phys":3,"func_sleep":1,"bmi":28.6,"site_count":2,"pain_verbal":3,"pain_time":3},{"age_grp":2,"bmi_cat":4,"meds":1,"pain_dur":4,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":7,"func_total":5,"sx_count":1,"site_abd":1,"site_back":1,"site_pelvic":0,"site_thigh":1,"func_daily":2,"func_work":2,"func_phys":0,"func_sleep":1,"bmi":31.7,"site_count":3,"pain_verbal":2,"pain_time":3},{"age_grp":2,"bmi_cat":2,"meds":2,"pain_dur":2,"pain_nature":1,"cycle_regular":3,"cycle_len":3,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":4,"func_total":6,"sx_count":2,"site_abd":1,"site_back":0,"site_pelvic":0,"site_thigh":0,"func_daily":1,"func_work":2,"func_phys":2,"func_sleep":1,"bmi":19.8,"site_count":1,"pain_verbal":2,"pain_time":1},{"age_grp":2,"bmi_cat":3,"meds":2,"pain_dur":3,"pain_nature":5,"cycle_regular":2,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":8,"func_total":15,"sx_count":5,"site_abd":1,"site_back":0,"site_pelvic":1,"site_thigh":1,"func_daily":4,"func_work":4,"func_phys":3,"func_sleep":4,"bmi":29.6,"site_count":3,"pain_verbal":2,"pain_time":3},{"age_grp":1,"bmi_cat":2,"meds":3,"pain_dur":1,"pain_nature":5,"cycle_regular":2,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":4,"func_total":10,"sx_count":1,"site_abd":1,"site_back":0,"site_pelvic":0,"site_thigh":0,"func_daily":3,"func_work":3,"func_phys":2,"func_sleep":2,"bmi":22.7,"site_count":1,"pain_verbal":3,"pain_time":3},{"age_grp":2,"bmi_cat":2,"meds":0,"pain_dur":4,"pain_nature":5,"cycle_regular":3,"cycle_len":3,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":5,"func_total":7,"sx_count":3,"site_abd":1,"site_back":1,"site_pelvic":0,"site_thigh":0,"func_daily":2,"func_work":2,"func_phys":1,"func_sleep":2,"bmi":24.2,"site_count":2,"pain_verbal":2,"pain_time":2},{"age_grp":2,"bmi_cat":2,"meds":3,"pain_dur":3,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":7,"func_total":10,"sx_count":2,"site_abd":1,"site_back":0,"site_pelvic":0,"site_thigh":0,"func_daily":2,"func_work":2,"func_phys":2,"func_sleep":4,"bmi":21.5,"site_count":1,"pain_verbal":3,"pain_time":3},{"age_grp":2,"bmi_cat":3,"meds":3,"pain_dur":3,"pain_nature":1,"cycle_regular":2,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":7,"func_total":11,"sx_count":3,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":0,"func_daily":3,"func_work":3,"func_phys":2,"func_sleep":3,"bmi":25.4,"site_count":3,"pain_verbal":3,"pain_time":3},{"age_grp":2,"bmi_cat":3,"meds":3,"pain_dur":3,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":1,"pt_before":0,"gyn_dx":0,"vas":5,"func_total":11,"sx_count":5,"site_abd":1,"site_back":0,"site_pelvic":1,"site_thigh":0,"func_daily":3,"func_work":2,"func_phys":3,"func_sleep":3,"bmi":25.8,"site_count":2,"pain_verbal":2,"pain_time":1},{"age_grp":2,"bmi_cat":3,"meds":0,"pain_dur":4,"pain_nature":1,"cycle_regular":1,"cycle_len":2,"exercise":1,"pt_before":1,"gyn_dx":0,"vas":6,"func_total":7,"sx_count":2,"site_abd":1,"site_back":1,"site_pelvic":0,"site_thigh":0,"func_daily":2,"func_work":0,"func_phys":2,"func_sleep":3,"bmi":25.7,"site_count":2,"pain_verbal":2,"pain_time":3},{"age_grp":2,"bmi_cat":4,"meds":2,"pain_dur":1,"pain_nature":1,"cycle_regular":2,"cycle_len":2,"exercise":0,"pt_before":1,"gyn_dx":0,"vas":8,"func_total":11,"sx_count":5,"site_abd":1,"site_back":0,"site_pelvic":0,"site_thigh":0,"func_daily":3,"func_work":3,"func_phys":3,"func_sleep":2,"bmi":30.1,"site_count":1,"pain_verbal":3,"pain_time":3},{"age_grp":2,"bmi_cat":3,"meds":3,"pain_dur":3,"pain_nature":2,"cycle_regular":3,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":1,"vas":4,"func_total":7,"sx_count":1,"site_abd":1,"site_back":0,"site_pelvic":0,"site_thigh":0,"func_daily":1,"func_work":2,"func_phys":2,"func_sleep":2,"bmi":27.5,"site_count":1,"pain_verbal":2,"pain_time":1},{"age_grp":2,"bmi_cat":1,"meds":3,"pain_dur":4,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":5,"func_total":11,"sx_count":2,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":1,"func_daily":2,"func_work":3,"func_phys":3,"func_sleep":3,"bmi":18.3,"site_count":4,"pain_verbal":3,"pain_time":2},{"age_grp":2,"bmi_cat":2,"meds":3,"pain_dur":3,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":7,"func_total":11,"sx_count":3,"site_abd":1,"site_back":0,"site_pelvic":0,"site_thigh":0,"func_daily":3,"func_work":3,"func_phys":2,"func_sleep":3,"bmi":23.2,"site_count":1,"pain_verbal":2,"pain_time":3},{"age_grp":1,"bmi_cat":3,"meds":2,"pain_dur":3,"pain_nature":5,"cycle_regular":2,"cycle_len":9,"exercise":1,"pt_before":1,"gyn_dx":0,"vas":6,"func_total":8,"sx_count":0,"site_abd":1,"site_back":1,"site_pelvic":0,"site_thigh":0,"func_daily":1,"func_work":3,"func_phys":1,"func_sleep":3,"bmi":28.6,"site_count":2,"pain_verbal":2,"pain_time":3},{"age_grp":2,"bmi_cat":2,"meds":3,"pain_dur":4,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":1,"pt_before":0,"gyn_dx":1,"vas":10,"func_total":15,"sx_count":4,"site_abd":0,"site_back":1,"site_pelvic":1,"site_thigh":1,"func_daily":4,"func_work":3,"func_phys":4,"func_sleep":4,"bmi":19.4,"site_count":3,"pain_verbal":4,"pain_time":3},{"age_grp":1,"bmi_cat":3,"meds":3,"pain_dur":4,"pain_nature":4,"cycle_regular":2,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":5,"func_total":6,"sx_count":4,"site_abd":1,"site_back":1,"site_pelvic":0,"site_thigh":0,"func_daily":2,"func_work":1,"func_phys":2,"func_sleep":1,"bmi":29.4,"site_count":2,"pain_verbal":2,"pain_time":3},{"age_grp":2,"bmi_cat":3,"meds":2,"pain_dur":3,"pain_nature":5,"cycle_regular":3,"cycle_len":3,"exercise":0,"pt_before":0,"gyn_dx":1,"vas":7,"func_total":9,"sx_count":6,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":0,"func_daily":3,"func_work":3,"func_phys":1,"func_sleep":2,"bmi":29.4,"site_count":3,"pain_verbal":2,"pain_time":1},{"age_grp":3,"bmi_cat":2,"meds":0,"pain_dur":4,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":7,"func_total":11,"sx_count":4,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":1,"func_daily":3,"func_work":4,"func_phys":2,"func_sleep":2,"bmi":19.9,"site_count":4,"pain_verbal":3,"pain_time":3},{"age_grp":4,"bmi_cat":2,"meds":2,"pain_dur":3,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":4,"func_total":8,"sx_count":1,"site_abd":1,"site_back":0,"site_pelvic":0,"site_thigh":0,"func_daily":2,"func_work":1,"func_phys":3,"func_sleep":2,"bmi":24.5,"site_count":1,"pain_verbal":2,"pain_time":3},{"age_grp":2,"bmi_cat":null,"meds":3,"pain_dur":3,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":1,"pt_before":0,"gyn_dx":9,"vas":8,"func_total":null,"sx_count":2,"site_abd":1,"site_back":1,"site_pelvic":0,"site_thigh":0,"func_daily":3,"func_work":null,"func_phys":3,"func_sleep":4,"bmi":null,"site_count":2,"pain_verbal":4,"pain_time":3},{"age_grp":1,"bmi_cat":3,"meds":3,"pain_dur":4,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":1,"gyn_dx":0,"vas":8,"func_total":13,"sx_count":3,"site_abd":1,"site_back":0,"site_pelvic":0,"site_thigh":1,"func_daily":3,"func_work":3,"func_phys":4,"func_sleep":3,"bmi":28.3,"site_count":2,"pain_verbal":3,"pain_time":3},{"age_grp":2,"bmi_cat":2,"meds":2,"pain_dur":4,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":7,"func_total":7,"sx_count":3,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":0,"func_daily":2,"func_work":3,"func_phys":1,"func_sleep":1,"bmi":20.3,"site_count":3,"pain_verbal":3,"pain_time":3},{"age_grp":1,"bmi_cat":2,"meds":3,"pain_dur":3,"pain_nature":2,"cycle_regular":1,"cycle_len":2,"exercise":1,"pt_before":0,"gyn_dx":0,"vas":7,"func_total":13,"sx_count":3,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":0,"func_daily":4,"func_work":2,"func_phys":4,"func_sleep":3,"bmi":20.3,"site_count":3,"pain_verbal":3,"pain_time":3},{"age_grp":1,"bmi_cat":3,"meds":3,"pain_dur":2,"pain_nature":3,"cycle_regular":2,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":9,"vas":9,"func_total":12,"sx_count":5,"site_abd":1,"site_back":0,"site_pelvic":0,"site_thigh":0,"func_daily":3,"func_work":4,"func_phys":2,"func_sleep":3,"bmi":25.9,"site_count":1,"pain_verbal":3,"pain_time":3},{"age_grp":1,"bmi_cat":2,"meds":3,"pain_dur":2,"pain_nature":2,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":1,"vas":10,"func_total":5,"sx_count":2,"site_abd":1,"site_back":0,"site_pelvic":0,"site_thigh":1,"func_daily":0,"func_work":1,"func_phys":2,"func_sleep":2,"bmi":21.8,"site_count":2,"pain_verbal":3,"pain_time":2},{"age_grp":2,"bmi_cat":2,"meds":1,"pain_dur":1,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":6,"func_total":6,"sx_count":3,"site_abd":1,"site_back":1,"site_pelvic":0,"site_thigh":0,"func_daily":2,"func_work":1,"func_phys":2,"func_sleep":1,"bmi":23.3,"site_count":2,"pain_verbal":2,"pain_time":1},{"age_grp":2,"bmi_cat":4,"meds":3,"pain_dur":3,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":9,"func_total":13,"sx_count":5,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":0,"func_daily":4,"func_work":3,"func_phys":3,"func_sleep":3,"bmi":32.5,"site_count":3,"pain_verbal":3,"pain_time":3},{"age_grp":2,"bmi_cat":2,"meds":1,"pain_dur":2,"pain_nature":5,"cycle_regular":2,"cycle_len":9,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":8,"func_total":9,"sx_count":3,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":0,"func_daily":2,"func_work":3,"func_phys":2,"func_sleep":2,"bmi":22.6,"site_count":3,"pain_verbal":3,"pain_time":3},{"age_grp":3,"bmi_cat":1,"meds":2,"pain_dur":3,"pain_nature":1,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":8,"func_total":8,"sx_count":7,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":1,"func_daily":2,"func_work":2,"func_phys":2,"func_sleep":2,"bmi":18,"site_count":4,"pain_verbal":3,"pain_time":1},{"age_grp":3,"bmi_cat":2,"meds":1,"pain_dur":4,"pain_nature":1,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":3,"func_total":7,"sx_count":2,"site_abd":0,"site_back":1,"site_pelvic":0,"site_thigh":0,"func_daily":2,"func_work":2,"func_phys":3,"func_sleep":0,"bmi":24,"site_count":1,"pain_verbal":2,"pain_time":3},{"age_grp":2,"bmi_cat":2,"meds":3,"pain_dur":2,"pain_nature":1,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":1,"gyn_dx":0,"vas":4,"func_total":7,"sx_count":4,"site_abd":1,"site_back":0,"site_pelvic":1,"site_thigh":0,"func_daily":2,"func_work":2,"func_phys":1,"func_sleep":2,"bmi":23.1,"site_count":2,"pain_verbal":2,"pain_time":1},{"age_grp":2,"bmi_cat":2,"meds":2,"pain_dur":3,"pain_nature":2,"cycle_regular":1,"cycle_len":2,"exercise":1,"pt_before":1,"gyn_dx":1,"vas":6,"func_total":8,"sx_count":3,"site_abd":0,"site_back":1,"site_pelvic":0,"site_thigh":0,"func_daily":2,"func_work":2,"func_phys":2,"func_sleep":2,"bmi":24.1,"site_count":1,"pain_verbal":2,"pain_time":3},{"age_grp":3,"bmi_cat":2,"meds":3,"pain_dur":4,"pain_nature":1,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":8,"func_total":12,"sx_count":2,"site_abd":1,"site_back":0,"site_pelvic":0,"site_thigh":0,"func_daily":4,"func_work":2,"func_phys":2,"func_sleep":4,"bmi":24.5,"site_count":1,"pain_verbal":3,"pain_time":3},{"age_grp":2,"bmi_cat":4,"meds":2,"pain_dur":3,"pain_nature":3,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":1,"gyn_dx":0,"vas":6,"func_total":9,"sx_count":5,"site_abd":1,"site_back":0,"site_pelvic":1,"site_thigh":1,"func_daily":2,"func_work":2,"func_phys":2,"func_sleep":3,"bmi":31,"site_count":3,"pain_verbal":2,"pain_time":3},{"age_grp":2,"bmi_cat":3,"meds":2,"pain_dur":3,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":1,"pt_before":0,"gyn_dx":0,"vas":7,"func_total":8,"sx_count":1,"site_abd":0,"site_back":1,"site_pelvic":0,"site_thigh":0,"func_daily":2,"func_work":2,"func_phys":1,"func_sleep":3,"bmi":28.7,"site_count":1,"pain_verbal":3,"pain_time":1},{"age_grp":2,"bmi_cat":2,"meds":1,"pain_dur":2,"pain_nature":1,"cycle_regular":1,"cycle_len":1,"exercise":1,"pt_before":0,"gyn_dx":0,"vas":5,"func_total":7,"sx_count":3,"site_abd":0,"site_back":1,"site_pelvic":0,"site_thigh":0,"func_daily":2,"func_work":2,"func_phys":2,"func_sleep":1,"bmi":22.6,"site_count":1,"pain_verbal":2,"pain_time":2},{"age_grp":4,"bmi_cat":4,"meds":2,"pain_dur":1,"pain_nature":1,"cycle_regular":3,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":6,"func_total":8,"sx_count":3,"site_abd":1,"site_back":1,"site_pelvic":0,"site_thigh":0,"func_daily":2,"func_work":2,"func_phys":2,"func_sleep":2,"bmi":31.3,"site_count":2,"pain_verbal":2,"pain_time":3},{"age_grp":2,"bmi_cat":2,"meds":2,"pain_dur":1,"pain_nature":1,"cycle_regular":1,"cycle_len":2,"exercise":1,"pt_before":1,"gyn_dx":0,"vas":4,"func_total":null,"sx_count":7,"site_abd":1,"site_back":0,"site_pelvic":0,"site_thigh":0,"func_daily":2,"func_work":null,"func_phys":2,"func_sleep":1,"bmi":24.5,"site_count":1,"pain_verbal":2,"pain_time":1},{"age_grp":3,"bmi_cat":2,"meds":3,"pain_dur":3,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":7,"func_total":11,"sx_count":4,"site_abd":1,"site_back":1,"site_pelvic":0,"site_thigh":0,"func_daily":3,"func_work":3,"func_phys":3,"func_sleep":2,"bmi":23.6,"site_count":2,"pain_verbal":3,"pain_time":3},{"age_grp":3,"bmi_cat":3,"meds":3,"pain_dur":4,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":1,"gyn_dx":0,"vas":7,"func_total":9,"sx_count":3,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":1,"func_daily":2,"func_work":2,"func_phys":2,"func_sleep":3,"bmi":26.3,"site_count":4,"pain_verbal":3,"pain_time":1},{"age_grp":1,"bmi_cat":2,"meds":0,"pain_dur":2,"pain_nature":2,"cycle_regular":2,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":3,"func_total":6,"sx_count":0,"site_abd":0,"site_back":1,"site_pelvic":0,"site_thigh":0,"func_daily":3,"func_work":1,"func_phys":1,"func_sleep":1,"bmi":24.9,"site_count":1,"pain_verbal":2,"pain_time":2},{"age_grp":2,"bmi_cat":2,"meds":3,"pain_dur":2,"pain_nature":5,"cycle_regular":2,"cycle_len":2,"exercise":1,"pt_before":0,"gyn_dx":1,"vas":9,"func_total":12,"sx_count":5,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":1,"func_daily":3,"func_work":3,"func_phys":2,"func_sleep":4,"bmi":19.9,"site_count":4,"pain_verbal":4,"pain_time":3},{"age_grp":4,"bmi_cat":4,"meds":2,"pain_dur":1,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":1,"pt_before":0,"gyn_dx":0,"vas":7,"func_total":6,"sx_count":1,"site_abd":1,"site_back":1,"site_pelvic":0,"site_thigh":0,"func_daily":2,"func_work":2,"func_phys":1,"func_sleep":1,"bmi":32.7,"site_count":2,"pain_verbal":2,"pain_time":2},{"age_grp":2,"bmi_cat":2,"meds":3,"pain_dur":4,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":1,"gyn_dx":0,"vas":9,"func_total":10,"sx_count":5,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":0,"func_daily":3,"func_work":2,"func_phys":2,"func_sleep":3,"bmi":20.5,"site_count":3,"pain_verbal":3,"pain_time":4},{"age_grp":3,"bmi_cat":2,"meds":2,"pain_dur":2,"pain_nature":1,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":6,"func_total":5,"sx_count":3,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":0,"func_daily":2,"func_work":0,"func_phys":2,"func_sleep":1,"bmi":22.9,"site_count":3,"pain_verbal":2,"pain_time":4},{"age_grp":2,"bmi_cat":2,"meds":3,"pain_dur":3,"pain_nature":3,"cycle_regular":1,"cycle_len":2,"exercise":1,"pt_before":0,"gyn_dx":0,"vas":6,"func_total":7,"sx_count":3,"site_abd":1,"site_back":0,"site_pelvic":0,"site_thigh":0,"func_daily":2,"func_work":2,"func_phys":1,"func_sleep":2,"bmi":22.7,"site_count":1,"pain_verbal":2,"pain_time":2},{"age_grp":2,"bmi_cat":3,"meds":3,"pain_dur":2,"pain_nature":2,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":6,"func_total":7,"sx_count":3,"site_abd":1,"site_back":1,"site_pelvic":0,"site_thigh":1,"func_daily":2,"func_work":2,"func_phys":1,"func_sleep":2,"bmi":25.8,"site_count":3,"pain_verbal":2,"pain_time":2},{"age_grp":2,"bmi_cat":3,"meds":2,"pain_dur":1,"pain_nature":5,"cycle_regular":2,"cycle_len":9,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":5,"func_total":10,"sx_count":4,"site_abd":1,"site_back":1,"site_pelvic":0,"site_thigh":0,"func_daily":2,"func_work":4,"func_phys":2,"func_sleep":2,"bmi":27.5,"site_count":2,"pain_verbal":2,"pain_time":4},{"age_grp":3,"bmi_cat":1,"meds":2,"pain_dur":1,"pain_nature":1,"cycle_regular":2,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":5,"func_total":7,"sx_count":1,"site_abd":1,"site_back":0,"site_pelvic":0,"site_thigh":0,"func_daily":2,"func_work":1,"func_phys":1,"func_sleep":3,"bmi":18,"site_count":1,"pain_verbal":2,"pain_time":3},{"age_grp":2,"bmi_cat":2,"meds":3,"pain_dur":4,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":1,"pt_before":0,"gyn_dx":9,"vas":6,"func_total":10,"sx_count":3,"site_abd":1,"site_back":0,"site_pelvic":1,"site_thigh":0,"func_daily":3,"func_work":3,"func_phys":2,"func_sleep":2,"bmi":22.8,"site_count":2,"pain_verbal":3,"pain_time":4},{"age_grp":2,"bmi_cat":3,"meds":1,"pain_dur":3,"pain_nature":1,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":3,"func_total":2,"sx_count":0,"site_abd":0,"site_back":1,"site_pelvic":0,"site_thigh":0,"func_daily":1,"func_work":0,"func_phys":0,"func_sleep":1,"bmi":29,"site_count":1,"pain_verbal":2,"pain_time":2},{"age_grp":3,"bmi_cat":2,"meds":2,"pain_dur":1,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":5,"func_total":8,"sx_count":3,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":0,"func_daily":2,"func_work":2,"func_phys":2,"func_sleep":2,"bmi":23,"site_count":3,"pain_verbal":2,"pain_time":1},{"age_grp":3,"bmi_cat":3,"meds":1,"pain_dur":3,"pain_nature":1,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":7,"func_total":9,"sx_count":2,"site_abd":0,"site_back":1,"site_pelvic":1,"site_thigh":0,"func_daily":3,"func_work":3,"func_phys":1,"func_sleep":2,"bmi":26.3,"site_count":2,"pain_verbal":3,"pain_time":3},{"age_grp":2,"bmi_cat":2,"meds":2,"pain_dur":1,"pain_nature":1,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":4,"func_total":5,"sx_count":1,"site_abd":1,"site_back":1,"site_pelvic":0,"site_thigh":0,"func_daily":1,"func_work":1,"func_phys":1,"func_sleep":2,"bmi":21.2,"site_count":2,"pain_verbal":1,"pain_time":2},{"age_grp":2,"bmi_cat":2,"meds":2,"pain_dur":1,"pain_nature":null,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":1,"gyn_dx":0,"vas":4,"func_total":4,"sx_count":5,"site_abd":1,"site_back":0,"site_pelvic":0,"site_thigh":0,"func_daily":1,"func_work":1,"func_phys":1,"func_sleep":1,"bmi":22.5,"site_count":1,"pain_verbal":2,"pain_time":2},{"age_grp":1,"bmi_cat":3,"meds":3,"pain_dur":2,"pain_nature":1,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":0,"gyn_dx":0,"vas":6,"func_total":3,"sx_count":2,"site_abd":1,"site_back":0,"site_pelvic":0,"site_thigh":0,"func_daily":2,"func_work":1,"func_phys":0,"func_sleep":0,"bmi":25,"site_count":1,"pain_verbal":2,"pain_time":2},{"age_grp":2,"bmi_cat":3,"meds":0,"pain_dur":3,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":1,"pt_before":1,"gyn_dx":0,"vas":6,"func_total":8,"sx_count":2,"site_abd":1,"site_back":1,"site_pelvic":0,"site_thigh":0,"func_daily":2,"func_work":2,"func_phys":2,"func_sleep":2,"bmi":25.4,"site_count":2,"pain_verbal":3,"pain_time":3},{"age_grp":2,"bmi_cat":3,"meds":2,"pain_dur":3,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":1,"pt_before":0,"gyn_dx":0,"vas":5,"func_total":12,"sx_count":5,"site_abd":1,"site_back":1,"site_pelvic":0,"site_thigh":0,"func_daily":3,"func_work":3,"func_phys":3,"func_sleep":3,"bmi":28,"site_count":2,"pain_verbal":2,"pain_time":2},{"age_grp":3,"bmi_cat":null,"meds":3,"pain_dur":2,"pain_nature":5,"cycle_regular":1,"cycle_len":2,"exercise":0,"pt_before":1,"gyn_dx":0,"vas":9,"func_total":9,"sx_count":3,"site_abd":1,"site_back":0,"site_pelvic":1,"site_thigh":0,"func_daily":2,"func_work":2,"func_phys":2,"func_sleep":3,"bmi":null,"site_count":2,"pain_verbal":4,"pain_time":3},{"age_grp":2,"bmi_cat":3,"meds":2,"pain_dur":2,"pain_nature":5,"cycle_regular":null,"cycle_len":2,"exercise":1,"pt_before":0,"gyn_dx":0,"vas":7,"func_total":15,"sx_count":4,"site_abd":1,"site_back":1,"site_pelvic":1,"site_thigh":0,"func_daily":4,"func_work":4,"func_phys":4,"func_sleep":3,"bmi":29.2,"site_count":3,"pain_verbal":2,"pain_time":2},{"age_grp":3,"bmi_cat":2,"meds":1,"pain_dur":1,"pain_nature":2,"cycle_regular":1,"cycle_len":2,"exercise":1,"pt_before":0,"gyn_dx":0,"vas":2,"func_total":4,"sx_count":3,"site_abd":1,"site_back":0,"site_pelvic":0,"site_thigh":0,"func_daily":1,"func_work":1,"func_phys":0,"func_sleep":2,"bmi":20.6,"site_count":1,"pain_verbal":1,"pain_time":2}],"post":[{"id":"P01","arm":"CTM","primary":true,"before":7,"after":5},{"id":"P02","arm":"Not assigned","primary":true,"before":7,"after":4},{"id":"P03","arm":"CTM","primary":false,"before":null,"after":4},{"id":"P04","arm":"CTM","primary":true,"before":8,"after":2},{"id":"P05","arm":"Not assigned","primary":true,"before":7,"after":5},{"id":"P06","arm":"Not assigned","primary":true,"before":7,"after":5},{"id":"P07","arm":"Not assigned","primary":false,"before":4,"after":2},{"id":"P08","arm":"Exercise","primary":true,"before":7,"after":3},{"id":"P09","arm":"Exercise","primary":false,"before":null,"after":4},{"id":"P10","arm":"Not assigned","primary":false,"before":6,"after":6},{"id":"P11","arm":"CTM","primary":true,"before":8,"after":6},{"id":"P12","arm":"Exercise","primary":true,"before":1,"after":3},{"id":"P13","arm":"Not assigned","primary":false,"before":9,"after":8},{"id":"P14","arm":"Not assigned","primary":true,"before":8,"after":2}],"reportTables":[{"key":"t1","title":"Table 1. Sociodemographic and anthropometric characteristics of the sample","header":["Characteristic","Value"],"rows":[["Age group: 18–20 years","13 (12.3)"],["Age group: 21–23 years","76 (71.7)"],["Age group: 24–26 years","14 (13.2)"],["Age group: Above 26 years","3 (2.8)"],["Occupation: University student","62 (59.0)"],["Occupation: Employed","26 (24.8)"],["Occupation: Student and employed","6 (5.7)"],["Occupation: Other","11 (10.5)"],["Weight (kg), mean ± SD","64.5 ± 11.4"],["Weight (kg), median (IQR)","63.0 (56.0–70.8)"],["Weight (kg), range","46.0–95.0"],["Height (cm), mean ± SD","162.3 ± 5.9"],["Height (cm), median (IQR)","162.0 (159.0–165.0)"],["Height (cm), range","150.0–178.0"],["BMI (kg/m²), mean ± SD","24.4 ± 3.7"],["BMI (kg/m²), median (IQR)","24.1 (21.8–27.2)"],["BMI (kg/m²), range","18.0–34.9"],["BMI category: Underweight (<18.5)","4 (3.9)"],["BMI category: Normal (18.5–24.9)","59 (57.3)"],["BMI category: Overweight (25.0–29.9)","32 (31.1)"],["BMI category: Obese (≥30.0)","8 (7.8)"]],"note":"Percentages are of valid answers. Age group n = 106; occupation n = 105; weight n = 106; height and BMI n = 103 (3 height entries missing)."},{"key":"t2","title":"Table 2. Menstrual and gynaecological characteristics","header":["Characteristic","n (%)"],"rows":[["Age at menarche: Before 11 years","7 (6.7)"],["Age at menarche: 11–13 years","80 (76.2)"],["Age at menarche: 14–16 years","18 (17.1)"],["Age at menarche: After 16 years","0 (0.0)"],["Regular menstrual cycles: Yes","76 (72.4)"],["Regular menstrual cycles: Sometimes","21 (20.0)"],["Regular menstrual cycles: No","8 (7.6)"],["Cycle length: < 21 days","1 (1.0)"],["Cycle length: 21–35 days","93 (94.9)"],["Cycle length: > 35 days","4 (4.1)"],["Bleeding duration: 1–2 days","4 (3.8)"],["Bleeding duration: 3–5 days","67 (63.2)"],["Bleeding duration: 6–7 days","34 (32.1)"],["Bleeding duration: > 7 days","1 (0.9)"],["Timing of pain: 1–2 days before menstruation","17 (16.0)"],["Timing of pain: On the first day","30 (28.3)"],["Timing of pain: During the first two days","52 (49.1)"],["Timing of pain: Throughout menstruation","7 (6.6)"],["Diagnosed gynaecological condition: No","91 (90.1)"],["Diagnosed gynaecological condition: Yes","10 (9.9)"]],"note":"Cycle length excludes 8 \"not sure\" answers (valid n = 98); diagnosed gynaecological condition excludes 5 \"not sure\" answers (valid n = 101)."},{"key":"t3","title":"Table 3. Pain characteristics","header":["Characteristic","n (%) or statistic"],"rows":[["Pain intensity, 0–10 NRS: mean ± SD","6.4 ± 1.8"],["Pain intensity: median (IQR)","7.0 (5.0–7.0)"],["Pain intensity: range","1.0–10.0"],["Pain intensity: 95% CI of the mean","6.0–6.7"],["Pain intensity band, post hoc: Mild (1–3)","6 (5.7)"],["Pain intensity band, post hoc: Moderate (4–6)","43 (40.6)"],["Pain intensity band, post hoc: Severe (7–10)","57 (53.8)"],["Self-rated pain intensity (Q11): Mild","3 (2.8)"],["Self-rated pain intensity (Q11): Moderate","54 (50.9)"],["Self-rated pain intensity (Q11): Severe","41 (38.7)"],["Self-rated pain intensity (Q11): Very severe","8 (7.5)"],["Pain sites: lower abdomen","93 (87.7)"],["Pain sites: lower back","61 (57.5)"],["Pain sites: pelvic region","49 (46.2)"],["Pain sites: inner thighs","24 (22.6)"],["Number of pain sites, mean ± SD","2.1 ± 1.1"],["Number of pain sites, median (IQR)","2.0 (1.0–3.0)"],["Nature of pain: Cramping","30 (28.6)"],["Nature of pain: Sharp pain","16 (15.2)"],["Nature of pain: Dull or aching","4 (3.8)"],["Nature of pain: Throbbing","1 (1.0)"],["Nature of pain: Combination","54 (51.4)"],["Duration of pain: < 6 hours","25 (23.6)"],["Duration of pain: 6–12 hours","26 (24.5)"],["Duration of pain: 12–24 hours","34 (32.1)"],["Duration of pain: 2–3 days","21 (19.8)"],["Duration of pain: > 3 days","0 (0.0)"]],"note":"Pain intensity band is an analyst-defined grouping of the 0–10 NRS (mild 1–3, moderate 4–6, severe 7–10); the questionnaire itself asked for a 0–10 rating and a separate verbal severity item (Q11)."},{"key":"t4","title":"Table 4. Associated symptoms during menstruation","header":["Symptom","n (%)"],"rows":[["Nausea or vomiting","35 (33.0)"],["Headache","40 (37.7)"],["Fatigue","76 (71.7)"],["Diarrhoea","40 (37.7)"],["Dizziness","33 (31.1)"],["Bloating","53 (50.0)"],["Breast tenderness","44 (41.5)"],["Number of symptoms, mean ± SD","3.0 ± 1.6"],["Number of symptoms, median (IQR)","3.0 (2.0–4.0)"],["Number of symptoms, range","0.0–7.0"],["0 symptom(s)","4 (3.8)"],["1 symptom(s)","13 (12.3)"],["2 symptom(s)","24 (22.6)"],["3 symptom(s)","29 (27.4)"],["4 symptom(s)","16 (15.1)"],["5 symptom(s)","15 (14.2)"],["6 symptom(s)","1 (0.9)"],["7 symptom(s)","4 (3.8)"]],"note":"All 106 participants answered Q15. The 4 respondents who selected \"None\" are coded 0 on every symptom."},{"key":"t5","title":"Table 5. Functional impact of menstrual pain","header":["Item","Mean ± SD","Median (IQR)","n"],"rows":[["Interference with daily activities","2.36 ± 0.86","2.0 (2.0–3.0)","106"],["Affects university/work attendance","2.13 ± 1.01","2.0 (2.0–3.0)","104"],["Limits physical activity","1.96 ± 1.04","2.0 (1.0–3.0)","106"],["Affects sleep or concentration","2.30 ± 1.01","2.0 (2.0–3.0)","106"],["Functional impact total (0–16)","8.74 ± 3.11","8.5 (7.0–11.0)","104"],["Functional impact category: Mild (0–4)","8 (7.7)","",""],["Functional impact category: Moderate (5–8)","44 (42.3)","",""],["Functional impact category: Severe (9–12)","40 (38.5)","",""],["Functional impact category: Very severe (13–16)","12 (11.5)","",""]],"note":"Items scored 0–4, higher = worse. Functional total is computed only when all four items are answered (n = 104; 2 participants missing Q18). Cronbach's α for the four items = 0.802 (standardised α = 0.805, n = 104)."},{"key":"t5b","title":"Table 5b. Internal consistency of the four functional-impact items","header":["Item","Mean ± SD","Corrected item–total r","α if item deleted"],"rows":[["Daily activities","2.36 ± 0.87","0.678","0.727"],["Work/university","2.13 ± 1.01","0.660","0.729"],["Physical activity","1.95 ± 1.05","0.610","0.755"],["Sleep/concentration","2.30 ± 0.99","0.528","0.793"]],"note":"Cronbach's α = 0.802 for the 4-item scale (n = 104 complete cases; item means here are restricted to those complete cases, so they differ marginally from Table 5)."},{"key":"t6","title":"Table 6. Medication use, previous treatment and physical exercise","header":["Characteristic","n (%)"],"rows":[["Pain-relief medication use: Never","6 (5.7)"],["Pain-relief medication use: Rarely","23 (21.7)"],["Pain-relief medication use: Sometimes","31 (29.2)"],["Pain-relief medication use: Yes, regularly","46 (43.4)"],["Previously tried physiotherapy / non-pharmacological treatment: No","82 (77.4)"],["Previously tried physiotherapy / non-pharmacological treatment: Yes","24 (22.6)"],["Regular physical exercise: No","74 (69.8)"],["Regular physical exercise: Yes","32 (30.2)"],["   Type of activity: Stretching","9 (28.1)"],["   Type of activity: Strengthening","10 (31.2)"],["   Type of activity: Aerobic (walking, jogging, cycling)","9 (28.1)"],["   Type of activity: Yoga or pilates","3 (9.4)"],["   Type of activity: Other","1 (3.1)"],["Perceived effect of exercise on pain: Sometimes makes the pain worse","6 (10.2)"],["Perceived effect of exercise on pain: No noticeable effect","16 (27.1)"],["Perceived effect of exercise on pain: Yes, slightly","27 (45.8)"],["Perceived effect of exercise on pain: Yes, significantly","10 (16.9)"]],"note":"Type of activity is expressed among the 32 participants who reported regular exercise. Perceived effect of exercise excludes 44 participants who answered \"never tried exercising during menstruation\" (valid n = 59)."},{"key":"t7","title":"Table 7. Shapiro–Wilk test of normality","header":["Variable","n","W","p","Conclusion"],"rows":[["Pain intensity (0–10 NRS)","106","0.960","0.0030","Not normal"],["Functional impact total (0–16)","104","0.986","0.3438","Normal"],["BMI (kg/m²)","103","0.973","0.0331","Not normal"],["Number of associated symptoms","106","0.946","0.0003","Not normal"],["Weight (kg)","106","0.950","0.0005","Not normal"],["Height (cm)","103","0.974","0.0429","Not normal"]],"note":"The 0–10 pain rating, BMI, the symptom count, weight and height deviate from normality; the functional impact total does not (p = 0.34). Because at least one variable in every pair or comparison is non-normal, non-parametric tests (Spearman, Mann–Whitney, Kruskal–Wallis) were used throughout. Means and SDs are still reported for comparability with the literature."},{"key":"t8","title":"Table 8. Correlations with pain intensity and functional impact","header":["Pair","rho (ρ)","rho² (variance explained)","p value","n","Test"],"rows":[["Pain intensity vs BMI","-0.034","0.1%","0.7350","103","Spearman ρ"],["Pain intensity vs age group","-0.026","0.1%","0.7930","106","Spearman ρ"],["Pain intensity vs number of symptoms","0.330","10.9%","0.0006","106","Spearman ρ"],["Pain intensity vs functional impact total","0.504","25.4%","<0.0001","104","Spearman ρ"],["Pain intensity vs number of pain sites","0.322","10.4%","0.0008","106","Spearman ρ"],["Pain intensity vs medication use","0.275","7.6%","0.0043","106","Spearman ρ"],["Pain intensity (0–10) vs verbal severity (Q11)","0.681","46.4%","<0.0001","106","Spearman ρ"],["Functional impact vs BMI","0.013","0.0%","0.8999","102","Spearman ρ"],["Functional impact vs number of symptoms","0.441","19.5%","<0.0001","104","Spearman ρ"],["Functional impact vs age group","-0.115","1.3%","0.2432","104","Spearman ρ"],["BMI vs number of symptoms","0.053","0.3%","0.5922","103","Spearman ρ"]],"note":"Spearman rank correlation was used because at least one variable in each pair is non-normal (Table 7); ρ² is reported as the effect size. For the key pair (pain intensity vs functional impact) Pearson r gives a similar value (r = 0.526) and the same conclusion, so the choice of coefficient does not change the conclusion. No correction for multiple comparisons was applied; these are exploratory analyses."},{"key":"t9","title":"Table 9. Group comparisons for pain intensity and functional impact","header":["Comparison","Test","Statistic","p value","ε² / r","η² (ANOVA)","n"],"rows":[["Pain intensity by BMI category (4 groups)","Kruskal–Wallis","H = 3.53","0.317","ε² = 0.005","η² = 0.032","103"],["Pain intensity by regular exercise (yes n=32 vs no n=74)","Mann–Whitney","U = 1194","0.950","r = 0.008","–","106"],["Pain intensity by previous PT (yes n=24 vs no n=82)","Mann–Whitney","U = 932","0.689","r = 0.053","–","106"],["Pain intensity by medication use (4 groups)","Kruskal–Wallis","H = 9.84","0.020","ε² = 0.067","η² = 0.114","106"],["Pain intensity by cycle regularity (3 groups)","Kruskal–Wallis","H = 4.72","0.094","ε² = 0.027","η² = 0.038","105"],["Functional impact by regular exercise (yes n=30 vs no n=74)","Mann–Whitney","U = 1168","0.678","r = 0.052","–","104"],["Functional impact by BMI category (4 groups)","Kruskal–Wallis","H = 1.73","0.631","ε² = 0.000","η² = 0.017","102"]],"note":"ε² = rank-based effect size for Kruskal–Wallis (0.01 small, 0.06 medium, 0.14 large); r = rank-biserial correlation for Mann–Whitney; η² = eta-squared from a one-way ANOVA on the same grouping (reported descriptively only, as the normality assumption is not met)."},{"key":"t10","title":"Table 10. Individual pre–post responses (n = 14)","header":["ID","Pain before","Pain after","Change","P_dur","P_daily","P_work","P_phys","P_back","P_meds","P_conc","P_social","P_effect"],"rows":[["P01","7","5","+2","2","3","3","3","4","2","3","3","2"],["P02","7","4","+3","2","4","4","4","5","3","4","4","4"],["P03","","4","","3","4","5","4","4","3","5","4","3"],["P04","8","2","+6","2","5","5","5","5","4","5","5","5"],["P05","7","5","+2","3","4","3","4","4","3","4","4","5"],["P06","7","5","+2","3","4","4","3","3","3","4","3","4"],["P07","4","2","+2","3","4","4","4","4","3","4","5","4"],["P08","7","3","+4","3","4","3","4","4","","4","4","5"],["P09","","4","","3","4","3","4","4","","4","4","4"],["P10","6","6","0","3","4","4","4","4","3","4","4","4"],["P11","8","6","+2","2","3","4","4","3","3","3","3","3"],["P12","1","3","-2","4","5","5","5","4","4","5","5","5"],["P13","9","8","+1","3","4","4","4","4","3","4","4","5"],["P14","8","2","+6","4","5","4","5","5","3","4","4","5"]],"note":"Change = before − after, so a positive value means less pain. The coded before value for P07, P10 and P13 was not written by the respondent: each wrote a single number and the before value was entered from her baseline record (Table 13). Those three rows are therefore not usable as pairs. P_meds code 9 (\"did not use pain medication\") is treated as missing. The paired tests are in Table 16."},{"key":"t11","title":"Table 11. Pre–post summary statistics (n = 14)","header":["Measure","n","Mean ± SD","Median","IQR","Range"],"rows":[["Pain intensity before (0–10), clean pairs",9,"6.67 ± 2.18","7","7–8","1–8"],["Pain intensity after (0–10), all 14",14,"4.21 ± 1.76","4","3–5","2–8"],["Pain intensity after (0–10), clean pairs",9,"3.89 ± 1.45","4","3–5","2–6"],["Pain change (before − after)",9,"2.78 ± 2.44","2","2–4","−2–6"],["Change in pain duration (1–4)",14,"2.86 ± 0.66","3","2.25–3","2–4"],["Improved daily activities (1–5)",14,"4.07 ± 0.62","4","4–4","3–5"],["Less interference with study/work (1–5)",14,"3.93 ± 0.73","4","3.25–4","3–5"],["Improved physical activity (1–5)",14,"4.07 ± 0.62","4","4–4","3–5"],["Reduction in abdominal/back pain (1–5)",14,"4.07 ± 0.62","4","4–4","3–5"],["Reduced medication need (1–4)",12,"3.08 ± 0.51","3","3–3","2–4"],["Improved concentration (1–5)",14,"4.07 ± 0.62","4","4–4","3–5"],["Improved social participation (1–5)",14,"4.00 ± 0.68","4","4–4","3–5"],["Overall treatment rating (1–5)",14,"4.14 ± 0.95","4","4–5","2–5"]],"note":"The first four rows are the pain rating on the 9 clean pairs (both values written by the respondent) and, for reference, the after value of all 14; the remaining rows are the nine post-intervention change items on their own scales (higher = more improvement), where n = 14 or 12 and no before value is needed. IQR = interquartile range. The paired tests are in Table 16."},{"key":"t12","title":"Table 12. Value entered as \"before\" pain vs the pre-intervention rating recorded in the main dataset","header":["ID","Dataset ID","Value entered as \"before\" (post form)","Pre-intervention NRS (main dataset)","Difference"],"rows":[["P01","4","7","7","0"],["P02","52","7","7","0"],["P05","43","7","7","0"],["P06","22","7","7","0"],["P07","100","4","4","0"],["P10","44","6","6","0"],["P13","29","9","9","0"]],"note":"Seven of the 14 respondents were matched to the main dataset by e-mail address, and in all seven the value entered as \"before\" equals that participant's baseline VAS exactly. For P01, P02, P05 and P06 that value is also what the respondent wrote in the form. For P07, P10 and P13 it is not: each of those three wrote a single number, and the baseline value was entered in the before column by whoever coded the form. This table therefore explains where the three disputed before values came from; it does not make them the respondent's own report (Table 13)."},{"key":"t13","title":"Table 13. Data integrity: what each of the 14 respondents actually wrote about pain.","header":["ID","Arm","Answer to Q1, exactly as written","Coded before","Coded after","In the 9 pairs","Why"],"rows":[["P01","CTM","Before: 7. After: 5","7","5","Yes","Both values written in her own answer"],["P02","Not assigned","Before: 7     After: 4","7","4","Yes","Both values written in her own answer"],["P03","CTM","4","","4","No","One number only (4); no before value and no baseline row in Form responses 1, so no pair"],["P04","CTM","Before 8 After 2","8","2","Yes","Both values written in her own answer"],["P05","Not assigned","Before 7- After 5","7","5","Yes","Both values written in her own answer"],["P06","Not assigned","7 / 5","7","5","Yes","Both values written in her own answer"],["P07","Not assigned","2","4","2","No","One number only (2). The coded before 4 is her baseline VAS in Form responses 1 (ID 100), matched on the exact e-mail address, so it is not her answer to Q1"],["P08","Exercise","Before  treatment 7,   After treatment 3","7","3","Yes","Both values written in her own answer"],["P09","Exercise","4","","4","No","One number only (4); no before value and no baseline row in Form responses 1, so no pair"],["P10","Not assigned","٦","6","6","No","One number only (٦). The coded before 6 is her baseline VAS in Form responses 1 (ID 44), matched on the exact e-mail address, so it is not her answer to Q1; the after value is also 6, a change of zero she never reported"],["P11","CTM","8 6","8","6","Yes","Both values written in her own answer"],["P12","Exercise","Before treatment:1,After treatment: 3","1","3","Yes","Both values written in her own answer"],["P13","Not assigned","8","9","8","No","One number only (8). The coded before 9 is her baseline VAS in Form responses 1 (ID 29), matched on the exact e-mail address, so it is not her answer to Q1"],["P14","Not assigned","Before 8 _ After 2","8","2","Yes","Both values written in her own answer"]],"note":"Rule applied: a row is usable as a pair only when the answer itself contains two numbers and they are the coded before and after values. Five rows fail that rule, in two different ways. P03 and P09 wrote a single number (\"4\") and have no before value at all; neither has a row in Form responses 1. P07, P10 and P13 also wrote a single number, but their coded before value is the baseline VAS from Form responses 1 (IDs 100, 44 and 29), matched on the exact e-mail address (all 106 e-mail addresses in that sheet are unique, so the match is unambiguous). That makes the before value a second source rather than an invention, but it is still not what the respondent wrote about her pain at follow-up. Nothing was corrected and nothing was invented: the coded values are shown as they are, the five rows are outside the primary paired analysis, and the three that have a baseline value are put back in the sensitivity analysis in Table 16. Arm = CTM / Exercise / Not assigned, from the roster review (Table 14)."},{"key":"t14","title":"Table 14. Group allocation available for the 14 respondents.","header":["Arm","n","Respondents","Clean pairs"],"rows":[["CTM","4","P01; P03; P04; P11","3"],["Exercise","3","P08; P09; P12","2"],["Not assigned","7","P02; P05; P06; P07; P10; P13; P14","4"],["Total","14","","9"]],"note":"Group comes from the handwritten roster as reviewed: two lists of 11 names (the 12th line of each is blank). Seven respondents could be placed on name evidence, seven could not and are left as \"Not assigned\" rather than guessed. The two arms therefore hold 4 and 3 respondents, of whom 3 and 2 have a usable pair. No between-group comparison is possible with those numbers, and none is reported. P07 (P07) does not appear on either roster list."},{"key":"t15","title":"Table 15. Item-level change after treatment (n = 14, or 12 for the medication item).","header":["Item","Scale","n","Improved (3–5)","No change (2)","Worse (1)","Mean","Median"],"rows":[["Change in pain duration (1–4)","1–4",14,10,4,0,"2.86","3"],["Improved daily activities (1–5)","1–5",14,14,0,0,"4.07","4"],["Less interference with study/work (1–5)","1–5",14,14,0,0,"3.93","4"],["Improved physical activity (1–5)","1–5",14,14,0,0,"4.07","4"],["Reduction in abdominal/back pain (1–5)","1–5",14,14,0,0,"4.07","4"],["Reduced medication need (1–4)","1–4",12,11,1,0,"3.08","3"],["Improved concentration (1–5)","1–5",14,14,0,0,"4.07","4"],["Improved social participation (1–5)","1–5",14,14,0,0,"4.00","4"],["Overall treatment rating (1–5)","1–5",14,13,1,0,"4.14","4"]],"note":"Codes from the Post-assessment survey sheet: 1 = worse or increased, 2 = no change, 3 to 5 = increasing improvement. P_meds has a maximum of 4 (code 9, \"did not use pain medication\", is missing, n = 12). P_effect is the overall rating, so the bands read Poor / Fair / Good / Very good / Excellent: 13 of 14 rated the treatment Good or better (6 Excellent, 5 Very good, 2 Good, 1 Fair). These items are post-intervention self-report and need no before value, so all 14 responses are used, including the five whose pain pair was excluded. No test was run on the items."},{"key":"t16","title":"Table 16. Pre–post pain change: paired tests (single arm; primary set n = 9 clean pairs, sensitivity set n = 12).","header":["Quantity","Value"],"rows":[["Pairs with both values written by the respondent","9 of 14"],["Mean difference, before − after (95% CI)","2.78 (0.90 to 4.65)"],["Median difference (IQR)","2 (2–4)"],["Respondents improved / unchanged / worse","8 / 0 / 1"],["Wilcoxon signed-rank W (n = 9 pairs)","3"],["Wilcoxon two-sided exact p","0.0234"],["Wilcoxon Z / effect size r = |Z| ÷ √n","−2.31 / 0.77"],["Paired t-test t (df = 8)","3.42"],["Paired t-test two-sided p","0.0091"],["Cohen d_z (paired)","1.14"],["Shapiro–Wilk on the differences: W, p","0.89, 0.190"],["Sensitivity set: pairs (adds P07, P10, P13 with the baseline VAS as before)","12 of 14"],["Sensitivity: mean before → after","6.58 ± 2.15 → 4.25 ± 1.91"],["Sensitivity: mean change (95% CI)","2.33 (0.89 to 3.78)"],["Sensitivity: Wilcoxon W, exact p","4.5, 0.0078"],["Sensitivity: paired t-test t (df = 11), p, Cohen d","3.56, 0.0045, 1.03"],["Sensitivity: improved / unchanged / worse","10 / 1 / 1"]],"note":"Primary set, top block: single arm, no control group, no randomisation, and group membership is recorded for only 7 of the 14 respondents, so this tests change within one treated group and is not a comparison of CTM with therapeutic exercise. n = 9 because five respondents did not write both values (Table 13). The exact two-sided p handles the four tied differences of 2; the classic exact p without that adjustment would be 0.0195, so the value quoted here (0.0234) is the conservative one. The paired t-test is reported alongside because the differences do not depart from normality (Shapiro–Wilk p = 0.190), and the two tests agree. Alpha = 0.05, two-sided, one primary test. Sensitivity set, bottom block: the same two tests on 12 pairs, adding P07, P10 and P13, whose before value is the baseline VAS from Form responses 1 rather than their own answer (Table 13). Those three are not part of the primary analysis, and this block exists only to show that the result does not depend on excluding them. The tie-adjusted exact p for the 12 pairs is 0.0078; the classic exact p would be 0.0098 and the normal approximation 0.0099. The direction and the size of the effect are the same in both sets, so the conclusion is unchanged."}],"official":{"n":106,"vasMean":6.38,"vasSd":1.8,"funcMean":8.74,"funcSd":3.11,"alpha":0.802,"alphaN":104,"postN":14,"postBoth":12},"prepost":{"primary":{"n":9,"before":"6.67 ± 2.18","after":"3.89 ± 1.45","diff":"2.78","ci":"0.90 to 4.65","median":"2 (2 to 4)","W":"3","p":"0.0234","z":"−2.31, r = 0.77","t":"3.42 (df 8)","pt":"0.0091","d":"1.14","sw":"W = 0.89, p = 0.190","imp":"8 improved, 0 unchanged, 1 worse"},"sensitivity":{"n":12,"before":"6.58 ± 2.15","after":"4.25 ± 1.91","diff":"2.33","ci":"0.89 to 3.78","median":"2 (1.75 to 3.25)","W":"4.5","p":"0.0078","z":"−2.71, r = 0.78","t":"3.56 (df 11)","pt":"0.0045","d":"1.03","sw":"not reported","imp":"10 improved, 1 unchanged, 1 worse"}}};
+</script>
+<script>
+/* view renderers; loaded before core.js, uses the U namespace at call time */
+window.VIEWS = {};
+
+function card(title, sub, body, extra) {
+    var s = '<div class="card ' + (extra || '') + '">';
+    if (title) s += '<div class="card-head"><h2 class="card-title">' + U.esc(title) + '</h2>' + (sub ? '<p class="card-sub">' + U.esc(sub) + '</p>' : '') + '</div>';
+    return s + body + '</div>';
+}
+
+window.VIEWS.overview = function () {
+    var cur = U.current();
+    var vas = U.col(cur, 'vas');
+    var func = U.col(cur, 'func_total');
+    var n = cur.length;
+    var sites = U.siteBars(cur, n);
+    var vasBars = U.vasBars(cur);
+    var out = '';
+
+    out += '<div class="view-head"><h1>Overview</h1><p class="view-sub">Every figure below is recalculated from the ' + n + ' cases in the current selection. The published report tables are quoted unchanged in their own section.</p></div>';
+
+    out += '<div class="grid">';
+    out += card('Pain intensity', 'Cases by score, 0 to 10', U.bars(vasBars, { label: 'Cases by pain score' }) +
+        '<p class="note">n = ' + vas.length + '. Mean ' + U.fx(U.mean(vas)) + ' \u00b1 ' + U.fx(U.sd(vas)) + ', median ' + U.fx(U.median(vas), 1) + '.</p>', 'span2');
+    out += card('Key findings', 'Live sentences from the current selection', U.findings(cur));
+    out += '</div>';
+
+    out += '<div class="grid">';
+    out += card('BMI category', 'Share of the selection', U.donut(U.catData(cur, 'bmi_cat', [1, 2, 3, 4]), n));
+    out += card('Cycle regularity', 'Share of the selection', U.donut(U.catData(cur, 'cycle_regular', [1, 2, 3]), n));
+    out += card('Timing of pain', 'Ordered from before the period to throughout', U.orderedBars(U.painTimeBars(cur)));
+    out += '</div>';
+
+    out += '<div class="grid">';
+    out += card('Pain sites', 'Cases reporting each site, more than one allowed', U.bars(sites, { label: 'Cases reporting each site' }) +
+        '<p class="note">n = ' + n + '. The bars add up to more than n.</p>', 'span2');
+    out += card('Analgesic use', 'Share of the selection', U.donut(U.catData(cur, 'meds', [0, 1, 2, 3]), n));
+    out += '</div>';
+
+    return out;
+};
+
+window.VIEWS.distributions = function () {
+    var cur = U.current();
+    var n = cur.length;
+    var out = '';
+
+    out += '<div class="view-head"><h1>Distributions</h1><p class="view-sub">Categorical variables as shares, counted variables as bars. Missing answers are never counted as zero, so a chart can rest on fewer than ' + n + ' cases.</p></div>';
+
+    out += '<h2 class="sect">Categorical</h2><div class="grid">';
+    out += card('BMI category', 'Share of the selection', U.donut(U.catData(cur, 'bmi_cat', [1, 2, 3, 4]), n));
+    out += card('Age group', 'Share of the selection', U.donut(U.catData(cur, 'age_grp', [1, 2, 3, 4]), n));
+    out += card('Cycle regularity', 'Share of the selection', U.donut(U.catData(cur, 'cycle_regular', [1, 2, 3]), n));
+    out += card('Analgesic use', 'Share of the selection', U.donut(U.catData(cur, 'meds', [0, 1, 2, 3]), n));
+    out += card('Duration of pain', 'Share of the selection', U.donut(U.catData(cur, 'pain_dur', [1, 2, 3, 4]), n));
+    out += '</div>';
+
+    out += '<h2 class="sect">Timing</h2><div class="grid">';
+    out += card('Timing of pain', 'Ordered sequence, before the period through throughout it', U.orderedBars(U.painTimeBars(cur)) +
+        '<p class="note">Bars keep the order of the four codes, which a ring would lose. n = ' + U.col(cur, 'pain_time').length + '.</p>', 'span2');
+    out += '</div>';
+
+    out += '<h2 class="sect">Counts and scores</h2><div class="grid">';
+    out += card('Pain intensity', 'Cases by score, 0 to 10', U.bars(U.vasBars(cur), { label: 'Cases by pain score' }));
+    out += card('Number of associated symptoms', 'Cases by symptom count, of 7', U.bars(U.sxBars(cur), { label: 'Cases by symptom count' }));
+    out += card('Character of pain', 'Cases by character', U.bars(U.catBars(cur, 'pain_nature', [1, 2, 3, 4, 5]), { label: 'Cases by character' }));
+    out += card('Pain sites', 'Cases reporting each site', U.bars(U.siteBars(cur, n), { label: 'Cases reporting each site' }));
+    out += card('Functional impact by item', 'Mean score, 0 to 4, higher is worse', U.bars(U.funcBars(cur), { label: 'Mean score by item', max: 4 }), 'span2');
+    out += '</div>';
+
+    return out;
+};
+
+window.VIEWS.correlations = function () {
+    var cur = U.current();
+    var corr = U.corrMatrix(cur);
+    var out = '';
+    out += '<div class="view-head"><h1>Correlations</h1><p class="view-sub">Spearman rank correlation between the eight numeric variables, using pairwise complete cases, so each cell rests on its own n. Violet is a positive association, teal a negative one, and the value is written in every cell.</p></div>';
+    var side = '<h3 class="side-title">Strongest pairs in this selection</h3><ul class="pairs">';
+    corr.pairs.slice(0, 8).forEach(function (p) {
+        side += '<li><span class="pair-name">' + U.esc(p.a) + ' \u00d7 ' + U.esc(p.b) + '</span><span class="pair-value">' + p.r.toFixed(2) + '</span><span class="pair-n">n = ' + p.n + '</span></li>';
+    });
+    side += '</ul>';
+    side += corr.pairs.length ? '<p class="note">Ranked by absolute \u03c1 across the 28 pairs of the matrix. Pairs resting on fewer than 12 complete cases are left out.</p>' : '<p class="note">Too few complete cases here to rank the pairs.</p>';
+    out += '<div class="grid"><div class="card span2">' + U.heatmap(corr.cells) + '</div><div class="card">' + side + '</div></div>';
+    out += '<p class="note wide-note">Pain intensity, functional impact total, BMI, age group, symptom count, pain sites, analgesic use and self-rated verbal severity. In the full sample \u03c1 of pain with functional impact is 0.50 and with verbal severity 0.68, as in table T8.</p>';
+    return out;
+};
+
+window.VIEWS.before = function () {
+    var cur = U.current();
+    var D = U.data;
+    var primary = D.post.filter(function (p) { return p.primary; });
+    var pairs = D.post.filter(function (p) { return U.isNum(p.before) && U.isNum(p.after); });
+    var out = '';
+
+    out += '<div class="view-head"><h1>Before and after</h1><p class="view-sub">14 post-intervention records. This section is not affected by the filters: it describes the same people every time.</p></div>';
+
+    out += '<div class="callout warn"><strong>CTM and exercise cannot be compared.</strong> Group allocation is recorded for only 7 of the 14 follow-up respondents, CTM 4 and exercise 3, and the other 7 are unassigned. With 3 and 2 usable pairs, and no control group or randomisation, there is no between-group test to run. Everything below compares each respondent with herself.</div>';
+
+    out += '<div class="grid">';
+    var key = '<ul class="duo-key"><li><span class="k-hollow"></span>Before rating</li><li><span class="k-filled"></span>After rating</li><li><span class="k-line"></span>Left means less pain</li><li><span class="k-dash"></span>Dashed: sensitivity only</li><li><span class="k-teal"></span>Teal: pain rose</li></ul>';
+    out += card('Pain intensity, before and after', pairs.length + ' respondents with a value on both sides', '<div class="duo"><div class="duo-chart">' + U.dumbbell() + '</div>' + key + '</div>' +
+        '<p class="note">The hollow marker is the before rating, the filled marker the after rating, so a line running left means less pain. Solid rows are the ' + primary.length + ' pairs the respondent wrote herself. Faded rows marked \u2020 take the before value from her baseline record and are used only in the sensitivity analysis. With 9 primary pairs there is no mean line, no confidence band and no trend arrow on the chart.</p>', 'spanall');
+    out += '</div>';
+
+    out += '<div class="grid">' + U.statCard('Primary analysis \u00b7 ' + primary.length + ' written pairs', 'Both pain values written by the respondent', D.prepost.primary, true);
+    out += U.statCard('Sensitivity analysis \u00b7 ' + D.prepost.sensitivity.n + ' pairs', 'Adds P07, P10 and P13 with the baseline value as before', D.prepost.sensitivity, false) + '</div>';
+
+    out += '<div class="card wide">' + U.postTable() + '</div>';
+    return out;
+};
+
+window.VIEWS.tables = function () {
+    var out = '';
+    out += '<div class="view-head"><h1>Report tables</h1><p class="view-sub">Reproduced unchanged from the report, with the original titles and notes. Search matches any cell, title or note and opens the tables that match.</p></div>';
+    out += '<div class="tbl-tools"><div class="search"><label for="tq">Search tables</label><input id="tq" type="search" autocomplete="off" value="' + U.esc(U.state.tq) + '" placeholder="Wilcoxon, BMI, P07, cycle"></div>' +
+        '<div class="tbl-btns"><button type="button" class="btn" data-openall="1">Open all</button><button type="button" class="btn" data-closeall="1">Close all</button></div></div>';
+    out += '<div id="tbl-list">' + U.tablesList(U.state.tq) + '</div>';
+    return out;
+};
+
+</script>
+<script>
+/* core: data, statistics, chart primitives, shell, routing */
+(function () {
+    'use strict';
+    var D = window.__DATA__;
+
+    var RAMP = ['#3B2A55', '#1F7A73', '#8E6FA8', '#6FA8A0', '#D3C3E0'];
+    var ORDER = ['#2E1F45', '#5B4374', '#9B7FB8', '#CDBBDD'];
+    var BAR = '#DCD0E8';
+    var TRACK = '#F2EEF6';
+
+    function isNum(v) { return typeof v === 'number' && isFinite(v); }
+    function col(list, key) { return list.map(function (r) { return r[key]; }).filter(isNum); }
+    function sum(a) { return a.reduce(function (s, v) { return s + v; }, 0); }
+    function mean(a) { return a.length ? sum(a) / a.length : NaN; }
+    function sd(a) {
+        if (a.length < 2) return NaN;
+        var m = mean(a);
+        return Math.sqrt(sum(a.map(function (v) { return (v - m) * (v - m); })) / (a.length - 1));
+    }
+    function median(a) {
+        if (!a.length) return NaN;
+        var b = a.slice().sort(function (x, y) { return x - y; });
+        return (b[Math.floor((b.length - 1) / 2)] + b[Math.ceil((b.length - 1) / 2)]) / 2;
+    }
+    function fx(v, d) { var dd = d === undefined ? 2 : d; return isFinite(v) ? v.toFixed(dd) : '\u2013'; }
+    function share(a, b) { return b ? Math.round((a / b) * 100) : 0; }
+    function share1(a, b) { return b ? ((a / b) * 100).toFixed(1) : '0.0'; }
+    function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+    function avgRanks(xs) {
+        var order = xs.map(function (v, i) { return i; }).sort(function (a, b) { return xs[a] - xs[b]; });
+        var r = new Array(xs.length), k = 0;
+        for (var z = 0; z < xs.length; z += 1) r[z] = 0;
+        while (k < order.length) {
+            var j = k;
+            while (j + 1 < order.length && xs[order[j + 1]] === xs[order[k]]) j += 1;
+            var avg = (k + j) / 2 + 1;
+            for (var q = k; q <= j; q += 1) r[order[q]] = avg;
+            k = j + 1;
+        }
+        return r;
+    }
+    function spearman(a, b) {
+        if (a.length < 4) return NaN;
+        var ra = avgRanks(a), rb = avgRanks(b), ma = mean(ra), mb = mean(rb);
+        var num = 0, da = 0, db = 0;
+        for (var i = 0; i < a.length; i += 1) {
+            var x = ra[i] - ma, y = rb[i] - mb;
+            num += x * y; da += x * x; db += y * y;
+        }
+        if (da <= 0 || db <= 0) return NaN;
+        return num / Math.sqrt(da * db);
+    }
+    function cronbach(list) {
+        var items = ['func_daily', 'func_work', 'func_phys', 'func_sleep'];
+        var complete = list.filter(function (r) { return items.every(function (k) { return isNum(r[k]); }); });
+        if (complete.length < 3) return { a: NaN, n: complete.length };
+        var totals = complete.map(function (r) { return items.reduce(function (s, k) { return s + r[k]; }, 0); });
+        var vt = Math.pow(sd(totals), 2);
+        var vi = items.reduce(function (s, k) { return s + Math.pow(sd(col(complete, k)), 2); }, 0);
+        if (!(vt > 0)) return { a: NaN, n: complete.length };
+        return { a: (items.length / (items.length - 1)) * (1 - vi / vt), n: complete.length };
+    }
+
+    var FILTERS = [
+        { key: 'age_grp', label: 'Age group', options: [[1, '18\u201320'], [2, '21\u201323'], [3, '24\u201326'], [4, 'Above 26']] },
+        { key: 'bmi_cat', label: 'BMI category', options: [[1, 'Underweight'], [2, 'Normal'], [3, 'Overweight'], [4, 'Obese']] },
+        { key: 'meds', label: 'Analgesic use', options: [[0, 'Never'], [1, 'Rarely'], [2, 'Sometimes'], [3, 'Regularly']] },
+        { key: 'pain_dur', label: 'Pain duration', options: [[1, '< 6 h'], [2, '6\u201312 h'], [3, '12\u201324 h'], [4, '2\u20133 days']] },
+        { key: 'pain_time', label: 'Timing of pain', options: [[1, 'Before it starts'], [2, 'First day'], [3, 'First two days'], [4, 'Throughout']] },
+        { key: 'pain_nature', label: 'Pain character', options: [[1, 'Cramping'], [2, 'Sharp'], [3, 'Dull or aching'], [4, 'Throbbing'], [5, 'Combination']] },
+        { key: 'cycle_regular', label: 'Cycle regularity', options: [[1, 'Regular'], [2, 'Sometimes irregular'], [3, 'Irregular']] },
+        { key: 'exercise', label: 'Regular exercise', options: [[0, 'No'], [1, 'Yes']] },
+        { key: 'pt_before', label: 'Previous physiotherapy', options: [[0, 'No'], [1, 'Yes']] },
+        { key: 'gyn_dx', label: 'Gynaecological diagnosis', options: [[0, 'No'], [1, 'Yes'], [9, 'Not sure']] }
+    ];
+
+    var LABELS = {
+        pain_dur: { 1: '< 6 hours', 2: '6\u201312 hours', 3: '12\u201324 hours', 4: '2\u20133 days' },
+        pain_nature: { 1: 'Cramping', 2: 'Sharp', 3: 'Dull or aching', 4: 'Throbbing', 5: 'Combination' },
+        age_grp: { 1: '18\u201320', 2: '21\u201323', 3: '24\u201326', 4: 'Above 26' },
+        cycle_regular: { 1: 'Regular', 2: 'Sometimes irregular', 3: 'Irregular' },
+        cycle_len: { 1: '< 21 days', 2: '21\u201335 days', 3: '> 35 days' },
+        meds: { 0: 'Never', 1: 'Rarely', 2: 'Sometimes', 3: 'Regularly' },
+        bmi_cat: { 1: 'Underweight', 2: 'Normal', 3: 'Overweight', 4: 'Obese' },
+        pain_time: { 1: '1\u20132 days before', 2: 'First day', 3: 'First two days', 4: 'Throughout' }
+    };
+
+    var CORR = [
+        { k: 'vas', short: 'Pain' }, { k: 'func_total', short: 'Func' }, { k: 'bmi', short: 'BMI' },
+        { k: 'age_grp', short: 'Age' }, { k: 'sx_count', short: 'Sx' }, { k: 'site_count', short: 'Sites' },
+        { k: 'meds', short: 'Meds' }, { k: 'pain_verbal', short: 'Verbal' }
+    ];
+
+    var state = { sel: {}, route: 'overview', tq: '', open: false };
+
+    function activeFilters() {
+        return FILTERS.filter(function (f) { return (state.sel[f.key] || []).length > 0; });
+    }
+    function current() {
+        var act = activeFilters();
+        return D.rows.filter(function (r) {
+            return act.every(function (f) { return isNum(r[f.key]) && state.sel[f.key].indexOf(r[f.key]) >= 0; });
+        });
+    }
+
+    /* ---------- chart primitives ---------- */
+
+    function bars(list, opts) {
+        opts = opts || {};
+        var outside = !!opts.outside;
+        var top = opts.max || Math.max.apply(null, list.map(function (d) { return d.value; }).concat([1]));
+        var body = list.map(function (d) {
+            var w = top > 0 ? Math.max(0, Math.min(1, d.value / top)) * 100 : 0;
+            return '<div class="bar-row' + (outside ? ' out' : '') + '">' +
+                (outside ? '<span class="bar-lbl">' + esc(d.label) + '</span>' : '') +
+                '<div class="bar-track"><div class="bar-fill" style="width:' + w.toFixed(2) + '%' +
+                (d.fill ? ';background:' + d.fill : '') + '"></div>' +
+                (outside ? '' : '<span class="bar-label"' + (d.ink ? ' style="color:' + d.ink + '"' : '') + '>' + esc(d.label) + '</span>') + '</div>' +
+                '<span class="bar-val">' + esc(d.valueLabel === undefined ? String(d.value) : d.valueLabel) + '</span>' +
+                '<span class="bar-note">' + (d.note ? esc(d.note) : '') + '</span></div>';
+        }).join('');
+        return '<div class="bars" role="img" aria-label="' + esc(opts.label || 'bar chart') + '">' + body + '</div>';
+    }
+
+    function orderedBars(list) {
+        var items = list.map(function (d, i) {
+            return { label: d.label, value: d.value, valueLabel: d.valueLabel, note: d.note, fill: ORDER[i % ORDER.length], ink: i < 2 ? '#ffffff' : '#2A2338' };
+        });
+        return bars(items, { label: 'Ordered sequence', outside: true });
+    }
+
+    function donut(list, n) {
+        var total = list.reduce(function (s, d) { return s + d.value; }, 0);
+        var R = 54, C = 2 * Math.PI * R, acc = 0, segs = '';
+        list.forEach(function (d, i) {
+            var frac = total ? d.value / total : 0;
+            var len = frac * C;
+            if (len > 0.4) {
+                segs += '<circle cx="60" cy="60" r="' + R + '" fill="none" stroke="' + RAMP[i % RAMP.length] +
+                    '" stroke-width="17" stroke-dasharray="' + len.toFixed(2) + ' ' + (C - len).toFixed(2) +
+                    '" stroke-dashoffset="' + (-acc).toFixed(2) + '" transform="rotate(-90 60 60)"></circle>';
+            }
+            acc += len;
+        });
+        if (!total) segs = '<circle cx="60" cy="60" r="' + R + '" fill="none" stroke="' + TRACK + '" stroke-width="17"></circle>';
+        var svg = '<svg class="donut" viewBox="0 0 120 120" role="img" aria-label="Share of the selection">' + segs +
+            '<text x="60" y="57" text-anchor="middle" class="d-num">' + total + '</text>' +
+            '<text x="60" y="71" text-anchor="middle" class="d-cap">cases</text></svg>';
+        var legend = '<ul class="legend">' + list.map(function (d, i) {
+            return '<li><span class="sw" style="background:' + RAMP[i % RAMP.length] + '"></span><span class="lg-lbl">' + esc(d.label) +
+                '</span><span class="lg-val">' + d.value + '</span><span class="lg-pct">' + share(d.value, total) + '%</span></li>';
+        }).join('') + '</ul>';
+        var miss = (n && total < n) ? '<p class="note">' + total + ' of ' + n + ' cases have a value here.</p>' : '';
+        return '<div class="donut-wrap">' + svg + legend + miss + '</div>';
+    }
+
+    function heatmap(cells) {
+        var size = CORR.length, labelW = 56, cell = 34, top = 26;
+        var w = labelW + cell * size + 4, h = top + cell * size + 24;
+        var out = '<svg class="heat" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Spearman correlation matrix for the current selection">';
+        CORR.forEach(function (v, j) {
+            out += '<text x="' + (labelW + cell * j + cell / 2) + '" y="14" text-anchor="middle" class="h-top">' + esc(v.short) + '</text>';
+        });
+        CORR.forEach(function (v, i) {
+            out += '<g><text x="' + (labelW - 6) + '" y="' + (top + cell * i + cell / 2 + 3) + '" text-anchor="end" class="h-side">' + esc(v.short) + '</text>';
+            CORR.forEach(function (v2, j) {
+                var c = (cells[i] && cells[i][j]) || { r: NaN, n: 0 };
+                var strong = Math.abs(c.r) >= 0.5;
+                out += '<rect x="' + (labelW + cell * j + 1) + '" y="' + (top + cell * i + 1) + '" width="' + (cell - 2) + '" height="' + (cell - 2) + '" rx="3" fill="' + corrFill(c.r) + '"></rect>';
+                out += '<text x="' + (labelW + cell * j + cell / 2) + '" y="' + (top + cell * i + cell / 2 + 3.4) + '" text-anchor="middle" class="h-val' + (strong ? ' on' : '') + '">' + (isFinite(c.r) ? c.r.toFixed(2) : '\u2013') + '</text>';
+            });
+            out += '</g>';
+        });
+        out += '<g>';
+        for (var q = 0; q < 24; q += 1) {
+            out += '<rect x="' + (labelW + (cell * size * q) / 24) + '" y="' + (h - 20) + '" width="' + (cell * size / 24 + 0.6) + '" height="6" fill="' + corrFill(-1 + (2 * q) / 23) + '"></rect>';
+        }
+        out += '<text x="' + labelW + '" y="' + (h - 3) + '" class="h-top">\u22121</text>';
+        out += '<text x="' + (labelW + (cell * size) / 2) + '" y="' + (h - 3) + '" text-anchor="middle" class="h-top">0</text>';
+        out += '<text x="' + (labelW + cell * size) + '" y="' + (h - 3) + '" text-anchor="end" class="h-top">+1</text>';
+        return out + '</g></svg>';
+    }
+
+    function corrFill(v) {
+        if (!isFinite(v)) return '#F4F1F8';
+        var t = Math.max(-1, Math.min(1, v));
+        var target = t < 0 ? [31, 122, 115] : [75, 46, 107];
+        var u = Math.abs(t);
+        var c = target.map(function (x, i) { return Math.round(255 + (x - 255) * u); });
+        return 'rgb(' + c.join(',') + ')';
+    }
+
+    function corrMatrix(list) {
+        var size = CORR.length, cells = [], pairs = [];
+        for (var i = 0; i < size; i += 1) {
+            var line = [];
+            for (var j = 0; j < size; j += 1) {
+                var a = [], b = [];
+                list.forEach(function (row) {
+                    var x = row[CORR[i].k], y = row[CORR[j].k];
+                    if (isNum(x) && isNum(y)) { a.push(x); b.push(y); }
+                });
+                var r = i === j ? 1 : spearman(a, b);
+                line.push({ r: r, n: a.length });
+                if (j > i) pairs.push({ a: CORR[i].short, b: CORR[j].short, r: r, n: a.length });
+            }
+            cells.push(line);
+        }
+        return {
+            cells: cells,
+            pairs: pairs.filter(function (p) { return isFinite(p.r) && p.n >= 12; }).sort(function (p, q) { return Math.abs(q.r) - Math.abs(p.r); })
+        };
+    }
+
+    function dumbbell() {
+        var cases = D.post.filter(function (p) { return isNum(p.before) && isNum(p.after); })
+            .map(function (p) { return { id: p.id, before: p.before, after: p.after, change: p.before - p.after, primary: p.primary }; })
+            .sort(function (a, b) { return b.change - a.change; });
+        var rowH = 24, top = 12, labelW = 34, x0 = 44, plotW = 300;
+        var w = x0 + plotW + 24, h = top + cases.length * rowH + 30;
+        function X(v) { return x0 + (v / 10) * plotW; }
+        var out = '<svg class="dumbbell" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Pain intensity before and after for each respondent">';
+        [0, 2, 4, 6, 8, 10].forEach(function (t) {
+            out += '<g><line x1="' + X(t) + '" y1="' + top + '" x2="' + X(t) + '" y2="' + (top + cases.length * rowH) + '" class="grid-line"></line>';
+            out += '<text x="' + X(t) + '" y="' + (h - 12) + '" text-anchor="middle" class="h-top">' + t + '</text></g>';
+        });
+        out += '<text x="' + (x0 + plotW / 2) + '" y="' + (h - 1) + '" text-anchor="middle" class="h-top">Pain intensity, 0\u201310 NRS: before \u2192 after</text>';
+        cases.forEach(function (c, i) {
+            var y = top + i * rowH + rowH / 2;
+            var stroke = c.change > 0 ? '#4B2E6B' : c.change < 0 ? '#1F7A73' : '#A9A2B8';
+            out += '<g opacity="' + (c.primary ? 1 : 0.45) + '">';
+            out += '<text x="' + (labelW - 4) + '" y="' + (y + 3.2) + '" text-anchor="end" class="d-lbl"' + (c.primary ? ' style="font-weight:600"' : '') + '>' + esc(c.id) + (c.primary ? '' : ' \u2020') + '</text>';
+            out += '<line x1="' + X(c.before) + '" y1="' + y + '" x2="' + X(c.after) + '" y2="' + y + '" stroke="' + stroke + '" stroke-width="1.8"' + (c.primary ? '' : ' stroke-dasharray="3 2"') + '></line>';
+            out += '<circle cx="' + X(c.before) + '" cy="' + y + '" r="3.4" fill="#ffffff" stroke="' + stroke + '" stroke-width="1.5"></circle>';
+            out += '<circle cx="' + X(c.after) + '" cy="' + y + '" r="3.8" fill="' + stroke + '"></circle></g>';
+        });
+        return out + '</svg>';
+    }
+
+    /* ---------- derived chart data ---------- */
+
+    function catData(cur, key, codes) {
+        return codes.map(function (c) {
+            return { label: LABELS[key][c], value: cur.filter(function (r) { return r[key] === c; }).length };
+        });
+    }
+    function catBars(cur, key, codes) {
+        var n = cur.length;
+        return codes.map(function (c) {
+            var v = cur.filter(function (r) { return r[key] === c; }).length;
+            return { label: LABELS[key][c], value: v, valueLabel: String(v), note: share(v, n) + '%' };
+        });
+    }
+    function vasBars(cur) {
+        var out = [];
+        for (var i = 1; i <= 10; i += 1) {
+            var v = cur.filter(function (r) { return r.vas === i; }).length;
+            out.push({ label: String(i), value: v, valueLabel: String(v) });
+        }
+        return out;
+    }
+    function sxBars(cur) {
+        var out = [];
+        for (var i = 0; i <= 7; i += 1) {
+            var v = cur.filter(function (r) { return r.sx_count === i; }).length;
+            out.push({ label: String(i), value: v, valueLabel: String(v) });
+        }
+        return out;
+    }
+    function siteBars(cur, n) {
+        return [['Lower abdomen', 'site_abd'], ['Lower back', 'site_back'], ['Pelvic region', 'site_pelvic'], ['Inner thighs', 'site_thigh']]
+            .map(function (s) {
+                var v = cur.filter(function (r) { return r[s[1]] === 1; }).length;
+                return { label: s[0], value: v, valueLabel: String(v), note: share(v, n) + '%' };
+            });
+    }
+    function funcBars(cur) {
+        return [['Daily activities', 'func_daily'], ['Work or study', 'func_work'], ['Physical activity', 'func_phys'], ['Sleep and focus', 'func_sleep']]
+            .map(function (it) {
+                var v = col(cur, it[1]);
+                return { label: it[0], value: mean(v), valueLabel: fx(mean(v)) + ' \u00b1 ' + fx(sd(v)) };
+            });
+    }
+    function painTimeBars(cur) {
+        var total = col(cur, 'pain_time').length;
+        return [1, 2, 3, 4].map(function (c) {
+            var v = cur.filter(function (r) { return r.pain_time === c; }).length;
+            return { label: LABELS.pain_time[c], value: v, valueLabel: String(v), note: share(v, total) + '%' };
+        });
+    }
+
+    /* ---------- key findings ---------- */
+
+    function findings(cur) {
+        var n = cur.length;
+        var vas = col(cur, 'vas'), func = col(cur, 'func_total'), sx = col(cur, 'sx_count');
+        var items = [];
+        if (n) {
+            items.push('Pain intensity averages <b>' + fx(mean(vas)) + '</b> of 10 (SD ' + fx(sd(vas)) + ', median ' + fx(median(vas), 1) + ') across ' + n + ' cases.');
+            var sev = vas.filter(function (v) { return v >= 7; }).length;
+            if (vas.length) items.push(sev + ' of ' + vas.length + ' cases (' + share1(sev, vas.length) + '%) rated pain 7 or more, the band usually read as severe.');
+            var f = [['daily activities', 'func_daily'], ['work or study', 'func_work'], ['physical activity', 'func_phys'], ['sleep and focus', 'func_sleep']]
+                .map(function (it) { return { label: it[0], m: mean(col(cur, it[1])) }; })
+                .filter(function (x) { return isFinite(x.m); })
+                .sort(function (a, b) { return b.m - a.m; })[0];
+            if (f) items.push('Functional impact averages ' + fx(mean(func)) + ' of 16 (n = ' + func.length + '), highest for ' + f.label + ' at ' + fx(f.m) + ' of 4.');
+            var pt = painTimeBars(cur).slice().sort(function (a, b) { return b.value - a.value; })[0];
+            var WHEN = { 1: 'in the one or two days before their period', 2: 'on the first day', 3: 'during the first two days', 4: 'throughout menstruation' };
+            var ptCode = 0;
+            [1, 2, 3, 4].forEach(function (c) { if (pt && pt.label === LABELS.pain_time[c]) ptCode = c; });
+            if (pt && pt.value) items.push(pt.value + ' of ' + col(cur, 'pain_time').length + ' (' + pt.note + ') report pain ' + WHEN[ptCode] + ', the most common timing in this selection.');
+            var top = corrMatrix(cur).pairs.filter(function (p) { return Math.abs(p.r) >= 0.3; })[0];
+            var FULL = { Pain: 'pain intensity', Func: 'functional impact', BMI: 'BMI', Age: 'age group', Sx: 'symptom count', Sites: 'pain sites', Meds: 'analgesic use', Verbal: 'verbal severity' };
+            if (top) items.push('The strongest association in this selection is ' + FULL[top.a] + ' with ' + FULL[top.b] + ' (\u03c1 = ' + top.r.toFixed(2) + ', n = ' + top.n + ').');
+        }
+        var fixed = 'Before and after, mean pain fell ' + D.prepost.primary.diff + ' points across the 9 written pairs (Wilcoxon exact p = ' + D.prepost.primary.p + '). This line is quoted from the report and does not change with the filters.';
+        var guard = (n > 0 && n < 20) ? '<p class="guard">Small sample. These sentences describe these ' + n + ' cases only, not an estimate for anyone else.</p>' : '';
+        if (!n) return '<p class="guard">No case matches this combination. Clear a filter to bring the sample back.</p>';
+        var list = items.slice(0, 4);
+        list.push(fixed);
+        return guard + '<ul class="findings">' + list.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
+    }
+
+    /* ---------- before and after table ---------- */
+
+    function postTable() {
+        var out = '<h2 class="card-title">Every respondent, before and after</h2><table class="tbl wide-tbl"><thead><tr><th>ID</th><th>Arm</th><th>Before</th><th>After</th><th>Change</th><th>Result</th><th>In the 9</th></tr></thead><tbody>';
+        D.post.forEach(function (p) {
+            var has = isNum(p.before) && isNum(p.after);
+            var ch = has ? p.before - p.after : NaN;
+            var res = !has ? 'no pair' : ch > 0 ? 'improved' : ch < 0 ? 'worse' : 'unchanged';
+            out += '<tr class="' + (p.primary ? 'prim' : '') + '"><td data-label="ID">' + esc(p.id) + '</td><td data-label="Arm">' + esc(p.arm) +
+                '</td><td data-label="Before">' + (isNum(p.before) ? p.before : '\u2013') + '</td><td data-label="After">' + p.after +
+                '</td><td data-label="Change">' + (has ? (ch > 0 ? '+' : '') + ch.toFixed(1) : '\u2013') + '</td><td data-label="Result">' + res +
+                '</td><td data-label="In the 9">' + (p.primary ? 'yes' : has ? 'sensitivity only' : 'no') + '</td></tr>';
+        });
+        out += '</tbody></table><p class="note">Change is before minus after, so a positive value means less pain. A row is a written pair only when the respondent wrote two numbers (table T13). P03 and P09 wrote one number and have no before value at all.</p>';
+        return out;
+    }
+
+    function statCard(title, cap, o, withSW) {
+        var out = '<div class="card stat"><h3 class="card-title">' + esc(title) + '</h3><p class="card-sub">' + esc(cap) + '</p><dl>';
+        function row(k, v) { out += '<dt>' + k + '</dt><dd>' + v + '</dd>'; }
+        row('Before \u2192 after', esc(o.before) + ' \u2192 ' + esc(o.after));
+        row('Mean change', esc(o.diff) + '<span>95% CI ' + esc(o.ci) + '</span>');
+        row('Median change', esc(o.median));
+        row('Wilcoxon W', esc(o.W));
+        row('Wilcoxon p, exact', esc(o.p));
+        row('Z, effect size r', esc(o.z));
+        row('Paired t', esc(o.t));
+        row('Paired t p', esc(o.pt));
+        row('Cohen d<sub>z</sub>', esc(o.d));
+        if (withSW) row('Shapiro\u2013Wilk p', esc(o.sw));
+        row('Direction', esc(o.imp));
+        return out + '</dl></div>';
+    }
+
+    /* ---------- report tables ---------- */
+
+    function shownTables(q) {
+        var query = q.trim().toLowerCase();
+        return D.reportTables.map(function (t) {
+            if (!query) return { t: t, body: t.rows };
+            var inMeta = (t.title + ' ' + t.note).toLowerCase().indexOf(query) >= 0;
+            var body = inMeta ? t.rows : t.rows.filter(function (r) { return r.join(' ').toLowerCase().indexOf(query) >= 0; });
+            return { t: t, body: body };
+        }).filter(function (x) { return x.body.length > 0; });
+    }
+
+    function tablesList(q) {
+        var query = q.trim().toLowerCase();
+        var shown = shownTables(q);
+        var out = '<p class="tbl-count">' + shown.length + ' of ' + D.reportTables.length + ' tables</p>';
+        if (!shown.length) return out + '<div class="callout"><strong>Nothing matches.</strong> Try a shorter word, such as Wilcoxon, BMI, P07 or cycle.</div>';
+        shown.forEach(function (x) {
+            var meta = (query ? x.body.length + ' of ' + x.t.rows.length : x.t.rows.length) + ' rows';
+            out += '<details class="tbl-details"' + (query ? ' open' : '') + '><summary><span class="tbl-title">' + esc(x.t.title) + '</span><span class="tbl-meta">' + meta + '</span></summary><div class="tbl-body">';
+            out += '<table class="tbl' + (x.t.header.length > 2 ? ' wide-tbl' : '') + '"><thead><tr>';
+            x.t.header.forEach(function (h) { out += '<th>' + esc(h) + '</th>'; });
+            out += '</tr></thead><tbody>';
+            x.body.forEach(function (r) {
+                out += '<tr>';
+                r.forEach(function (c, ci) { out += '<td data-label="' + esc(x.t.header[ci] || '') + '">' + esc(c) + '</td>'; });
+                out += '</tr>';
+            });
+            out += '</tbody></table>';
+            if (x.t.note) out += '<p class="note">' + esc(x.t.note) + '</p>';
+            out += '</div></details>';
+        });
+        return out;
+    }
+
+    /* ---------- shell ---------- */
+
+    var ICONS = {
+        cases: '<path d="M7 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M2 17c0-2.8 2.2-5 5-5s5 2.2 5 5"/><path d="M13 5.2a3 3 0 0 1 0 5.6"/><path d="M14 12.4c2 .7 3.4 2.5 3.4 4.6"/>',
+        pain: '<path d="M2 9h3l2-5 3 10 2-5h4"/>',
+        func: '<path d="M4 17V7"/><path d="M10 17V3"/><path d="M16 17v-6"/>',
+        severe: '<path d="M9 2 1.5 16h15L9 2Z"/><path d="M9 7v4"/><path d="M9 13.4v.1"/>',
+        sx: '<circle cx="4" cy="9" r="1.4"/><circle cx="9" cy="9" r="1.4"/><circle cx="14" cy="9" r="1.4"/>',
+        overview: '<path d="M3 3h5v5H3zM10 3h5v5h-5zM3 10h5v5H3zM10 10h5v5h-5z"/>',
+        dist: '<path d="M3 16V9"/><path d="M8 16V4"/><path d="M13 16v-5"/><path d="M2 16h14"/>',
+        corr: '<circle cx="5" cy="12" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="13" cy="13" r="2"/><path d="M6.6 10.6 10.4 6.4"/><path d="M6.9 12.6 11 13"/>',
+        before: '<path d="M2 9h5"/><path d="M11 9h5"/><path d="M9 4v10"/><path d="M7 6l2-2 2 2"/><path d="M7 12l2 2 2-2"/>',
+        tables: '<path d="M2 4h14v11H2z"/><path d="M2 8h14"/><path d="M7 8v7"/>'
+    };
+
+    var NAV = [
+        { id: 'overview', label: 'Overview', icon: 'overview' },
+        { id: 'distributions', label: 'Distributions', icon: 'dist' },
+        { id: 'correlations', label: 'Correlations', icon: 'corr' },
+        { id: 'before', label: 'Before and after', icon: 'before' },
+        { id: 'tables', label: 'Report tables', icon: 'tables' }
+    ];
+
+    function svg(name, cls) {
+        return '<svg class="ico ' + (cls || '') + '" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + '</svg>';
+    }
+
+    function kpiRow() {
+        var cur = current();
+        var n = cur.length;
+        var vas = col(cur, 'vas'), func = col(cur, 'func_total'), sx = col(cur, 'sx_count');
+        var sev = vas.filter(function (v) { return v >= 7; }).length;
+        var cards = [
+            { icon: 'cases', tint: 't1', label: 'Cases in view', value: String(n), note: 'of ' + D.official.n },
+            { icon: 'pain', tint: 't2', label: 'Mean pain', value: fx(mean(vas)), note: 'SD ' + fx(sd(vas)) + ' \u00b7 n = ' + vas.length },
+            { icon: 'func', tint: 't3', label: 'Functional impact', value: fx(mean(func)), note: 'of 16 \u00b7 n = ' + func.length },
+            { icon: 'severe', tint: 't4', label: 'Severe pain, 7+', value: share1(sev, vas.length) + '%', note: sev + ' of ' + vas.length },
+            { icon: 'sx', tint: 't5', label: 'Symptom count', value: fx(mean(sx)), note: 'of 7 \u00b7 n = ' + sx.length }
+        ];
+        return cards.map(function (c) {
+            return '<div class="kpi ' + c.tint + '"><span class="kpi-ico">' + svg(c.icon) + '</span>' +
+                '<span class="kpi-body"><span class="kpi-lbl">' + esc(c.label) + '</span><span class="kpi-val">' + esc(c.value) +
+                '</span><span class="kpi-note">' + esc(c.note) + '</span></span></div>';
+        }).join('');
+    }
+
+    function filterBar() {
+        var cur = current();
+        var n = cur.length;
+        var act = activeFilters();
+        var chips = '';
+        act.forEach(function (f) {
+            state.sel[f.key].forEach(function (v) {
+                var lab = '';
+                f.options.forEach(function (o) { if (o[0] === v) lab = o[1]; });
+                chips += '<button type="button" class="fchip" data-remove="' + f.key + ':' + v + '">' + esc(f.label) + ': ' + esc(lab) + ' \u00d7</button>';
+            });
+        });
+        var html = '<div class="fb"><div class="fb-row"><span class="fb-sum"><b>' + n + ' of ' + D.official.n + '</b> cases in view</span>' +
+            (chips ? '<span class="fb-chips">' + chips + '</span>' : '<span class="fb-none">no filters</span>') +
+            '<span class="fb-actions">' + (act.length ? '<button type="button" class="btn ghost" data-clear="1">Clear all</button>' : '') +
+            '<button type="button" class="btn" data-togglefilters="1" aria-expanded="' + (state.open ? 'true' : 'false') + '">' +
+            (state.open ? 'Hide filters' : 'Filters') + '</button></span></div>';
+        if (state.open) {
+            html += '<div class="fb-groups">';
+            FILTERS.forEach(function (f) {
+                html += '<div class="fgroup"><span class="fgroup-lbl">' + esc(f.label) + '</span><div class="chips">';
+                f.options.forEach(function (o) {
+                    var on = (state.sel[f.key] || []).indexOf(o[0]) >= 0;
+                    html += '<button type="button" class="chip' + (on ? ' on' : '') + '" data-f="' + f.key + '" data-v="' + o[0] +
+                        '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(o[1]) + '</button>';
+                });
+                html += '</div></div>';
+            });
+            html += '</div>';
+        }
+        return html + '</div>';
+    }
+
+    function shell() {
+        var nav = NAV.map(function (i) {
+            return '<a class="nav-item" href="#/' + i.id + '" data-route="' + i.id + '">' + svg(i.icon) + '<span>' + esc(i.label) + '</span></a>';
+        }).join('');
+        return '<aside class="sidebar" id="sidebar"><div class="brand"><span class="brand-mark">' + svg('pain') + '</span>' +
+            '<span class="brand-txt"><b>Dysmenorrhoea</b><small>106 cases \u00b7 secondary analysis</small></span></div>' +
+            '<nav class="nav">' + nav + '</nav>' +
+            '<div class="side-foot"><p>De-identified coded data. Nothing leaves this page.</p></div></aside>' +
+            '<div class="scrim" data-close-drawer="1"></div>' +
+            '<div class="main"><div class="topbar"><button type="button" class="menu-btn" data-drawer="1" aria-label="Open sections">' +
+            '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 5h14M2 9h14M2 13h14"/></svg></button>' +
+            '<span class="topbar-title" id="topbar-title">Overview</span></div>' +
+            '<div class="strip"><div class="kpis" id="kpis">' + kpiRow() + '</div></div>' +
+            '<div id="filters">' + filterBar() + '</div>' +
+            '<main id="view"></main></div>';
+    }
+
+    function routeFromHash() {
+        var h = location.hash.replace(/^#\/?/, '');
+        return NAV.some(function (i) { return i.id === h; }) ? h : 'overview';
+    }
+
+    function paint(scrollTop) {
+        state.route = routeFromHash();
+        document.getElementById('view').innerHTML = window.VIEWS[state.route]();
+        document.getElementById('kpis').innerHTML = kpiRow();
+        document.getElementById('filters').innerHTML = filterBar();
+        var title = document.getElementById('topbar-title');
+        NAV.forEach(function (i) { if (i.id === state.route) title.textContent = i.label; });
+        Array.prototype.forEach.call(document.querySelectorAll('.nav-item'), function (a) {
+            if (a.getAttribute('data-route') === state.route) a.setAttribute('aria-current', 'page');
+            else a.removeAttribute('aria-current');
+        });
+        if (scrollTop) window.scrollTo(0, 0);
+    }
+
+    function closeDrawer() { document.body.classList.remove('drawer'); }
+
+    document.addEventListener('click', function (e) {
+        var t = e.target;
+        if (!t || !t.closest) return;
+
+        var chip = t.closest('.chip');
+        if (chip) {
+            var f = chip.getAttribute('data-f'), v = Number(chip.getAttribute('data-v'));
+            var cur = state.sel[f] || [];
+            state.sel[f] = cur.indexOf(v) >= 0 ? cur.filter(function (x) { return x !== v; }) : cur.concat([v]);
+            if (!state.sel[f].length) delete state.sel[f];
+            paint(false);
+            return;
+        }
+        var rm = t.closest('[data-remove]');
+        if (rm) {
+            var parts = rm.getAttribute('data-remove').split(':');
+            var k = parts[0], val = Number(parts[1]);
+            state.sel[k] = (state.sel[k] || []).filter(function (x) { return x !== val; });
+            if (!state.sel[k].length) delete state.sel[k];
+            paint(false);
+            return;
+        }
+        if (t.closest('[data-clear]')) { state.sel = {}; paint(false); return; }
+        if (t.closest('[data-togglefilters]')) { state.open = !state.open; document.getElementById('filters').innerHTML = filterBar(); return; }
+        if (t.closest('[data-openall]')) {
+            Array.prototype.forEach.call(document.querySelectorAll('#tbl-list details'), function (d) { d.open = true; });
+            return;
+        }
+        if (t.closest('[data-closeall]')) {
+            Array.prototype.forEach.call(document.querySelectorAll('#tbl-list details'), function (d) { d.open = false; });
+            return;
+        }
+        if (t.closest('[data-drawer]')) { document.body.classList.toggle('drawer'); return; }
+        if (t.closest('[data-close-drawer]')) { closeDrawer(); return; }
+        if (t.closest('.nav-item')) { closeDrawer(); }
+    });
+
+    document.addEventListener('input', function (e) {
+        if (e.target && e.target.id === 'tq') {
+            state.tq = e.target.value;
+            var list = document.getElementById('tbl-list');
+            if (list) list.innerHTML = tablesList(state.tq);
+        }
+    });
+
+    window.addEventListener('hashchange', function () { paint(true); });
+
+    var U = {
+        data: D, state: state, isNum: isNum, col: col, mean: mean, sd: sd, median: median,
+        fx: fx, share: share, share1: share1, esc: esc, current: current,
+        bars: bars, orderedBars: orderedBars, donut: donut, heatmap: heatmap, dumbbell: dumbbell,
+        corrMatrix: corrMatrix, catData: catData, catBars: catBars, vasBars: vasBars, sxBars: sxBars,
+        siteBars: siteBars, funcBars: funcBars, painTimeBars: painTimeBars, findings: findings,
+        statCard: statCard, postTable: postTable, tablesList: tablesList
+    };
+    window.U = U;
+
+    document.getElementById('app').innerHTML = shell();
+    if (!location.hash) location.hash = '#/overview';
+    paint(false);
+}());
+
+</script>
+</body>
+</html>
